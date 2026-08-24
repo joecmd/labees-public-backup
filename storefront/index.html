@@ -1,0 +1,1710 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Labees — Purposefully Designed. Consciously Crafted.</title>
+    <link rel="icon" type="image/png" href="assets/branding/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="assets/labees-tokens.css" />
+    <link rel="stylesheet" href="assets/main.css" />
+    <link rel="stylesheet" href="assets/sections-bundle.css" />
+    <link rel="stylesheet" href="assets/custom-style.css" />
+    <link rel="stylesheet" href="assets/labees-overrides.css" />
+    <link rel="stylesheet" href="assets/boutique-exact.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin="anonymous"
+    />
+    <style>
+      /* Reveal shim: the theme hides m-scroll-trigger elements until JS adds .m-scroll-triggered.
+       For a static preview we make them visible by default so nothing stays blank. */
+      .m-scroll-trigger {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      /* Make sure body has no template class dependency issues */
+      body {
+        opacity: 1;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+      a {
+        text-decoration: none;
+      }
+      /* Reasonable fallbacks in case a grid utility is missing */
+      .m-section {
+        display: block;
+      }
+    </style>
+  </head>
+  <body class="template-index m-gradient m-color-scheme-1">
+    <main id="MainContent" role="main">
+      <!-- ===== 01-header.html ===== -->
+
+      <header class="bt-header">
+        <button
+          class="bt-icon bt-menu-toggle"
+          data-menu="women"
+          aria-label="Browse categories"
+        >
+          ☰
+        </button>
+        <a class="bt-logo" href="#home" aria-label="Labees home">
+          <img
+            src="assets/branding/labees-wordmark-navy.png"
+            alt="Labees"
+          />
+        </a>
+        <nav class="bt-nav" aria-label="Main navigation">
+          <a href="#collections" data-menu="women">Women</a
+          ><a href="#collections" data-menu="men">Men</a
+          ><a href="#collections" data-menu="kids">Kids</a
+          ><a href="#collections" data-menu="accessories">Accessories</a
+          ><a href="#collections" data-menu="jewelry">Fine Jewelry</a>
+        </nav>
+        <div class="bt-header__actions">
+          <button
+            class="bt-icon bt-search"
+            data-open="search"
+            aria-label="Search"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m16.5 16.5 4 4"></path>
+            </svg>
+          </button>
+          <button class="bt-icon bt-login" data-open="login">Log in</button
+          ><button
+            class="bt-icon bt-wish"
+            data-open="favorites"
+            aria-label="Wishlist"
+          >
+            ♡ <sup data-favorite-count>0</sup>
+          </button>
+          <button class="bt-icon bt-cart" data-open="cart" aria-label="Cart">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path d="M6 8h12l1 13H5L6 8Z"></path>
+              <path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg
+            ><sup data-cart-count>0</sup>
+          </button>
+        </div>
+      </header>
+      <aside class="bt-mega" id="bt-mega" aria-label="Labees categories">
+        <div class="bt-mega__panel" data-menu-panel="women">
+          <a class="bt-mega__visual" href="#collections"
+            ><img
+              src="assets/boutique/collection-1.webp"
+              alt="Women clothing"
+            /><span>Women Clothing</span><small>View all</small></a
+          >
+          <div>
+            <h3>Women</h3>
+            <ul>
+              <li><a href="#collections">Abayas</a></li>
+              <li><a href="#collections">Activewear</a></li>
+              <li><a href="#collections">Bottoms</a></li>
+              <li><a href="#collections">Co-ords</a></li>
+              <li><a href="#collections">Dresses</a></li>
+              <li><a href="#collections">Kaftans</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>More clothing</h3>
+            <ul>
+              <li><a href="#collections">Outerwear</a></li>
+              <li><a href="#collections">Shawls</a></li>
+              <li><a href="#collections">Swimwear</a></li>
+              <li><a href="#collections">Tops</a></li>
+              <li>
+                <a href="#collections"><strong>View All</strong></a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Featured designers</h3>
+            <ul>
+              <li><a href="#popular-brands">Elegant Abayas</a></li>
+              <li><a href="#popular-brands">Desert Rose</a></li>
+              <li><a href="#popular-brands">Noor Modest</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="bt-mega__panel" data-menu-panel="men">
+          <a class="bt-mega__visual" href="#collections"
+            ><img
+              src="assets/boutique/collection-9.webp"
+              alt="Men clothing"
+            /><span>Men Clothing</span><small>View all</small></a
+          >
+          <div>
+            <h3>Men</h3>
+            <ul>
+              <li><a href="#collections">Thobes</a></li>
+              <li><a href="#collections">Activewear</a></li>
+              <li><a href="#collections">Bottoms</a></li>
+              <li><a href="#collections">Co-ords</a></li>
+              <li><a href="#collections">Outerwear</a></li>
+              <li><a href="#collections">Tops</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Accessories</h3>
+            <ul>
+              <li><a href="#collections">Bags</a></li>
+              <li><a href="#collections">Hats</a></li>
+              <li><a href="#collections">Scarves</a></li>
+              <li><a href="#collections">Socks</a></li>
+              <li>
+                <a href="#collections"><strong>View All</strong></a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Featured designer</h3>
+            <ul>
+              <li><a href="#popular-brands">Al-Noor Menswear</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="bt-mega__panel" data-menu-panel="kids">
+          <a class="bt-mega__visual" href="#collections"
+            ><img
+              src="assets/boutique/collection-7.webp"
+              alt="Kids clothing"
+            /><span>Kids Clothing</span><small>View all</small></a
+          >
+          <div>
+            <h3>Girls</h3>
+            <ul>
+              <li><a href="#collections">Dresses</a></li>
+              <li><a href="#collections">Co-ords</a></li>
+              <li><a href="#collections">Tops</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Boys</h3>
+            <ul>
+              <li><a href="#collections">Co-ords</a></li>
+              <li><a href="#collections">Tops</a></li>
+              <li><a href="#collections">Bottoms</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Featured designer</h3>
+            <ul>
+              <li><a href="#popular-brands">Rimal Kids</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="bt-mega__panel" data-menu-panel="accessories">
+          <a class="bt-mega__visual" href="#collections"
+            ><img
+              src="assets/boutique/collection-8.webp"
+              alt="Accessories"
+            /><span>Accessories</span><small>View all</small></a
+          >
+          <div>
+            <h3>Women</h3>
+            <ul>
+              <li><a href="#collections">Bags</a></li>
+              <li><a href="#collections">Hats</a></li>
+              <li><a href="#collections">Scarves</a></li>
+              <li><a href="#collections">Socks</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Men</h3>
+            <ul>
+              <li><a href="#collections">Bags</a></li>
+              <li><a href="#collections">Hats</a></li>
+              <li><a href="#collections">Socks</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Discover</h3>
+            <ul>
+              <li><a href="#latest-curation">Latest Drops</a></li>
+              <li><a href="#hot-picks">Hot Picks</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="bt-mega__panel" data-menu-panel="jewelry">
+          <a class="bt-mega__visual" href="#collections"
+            ><img
+              src="assets/boutique/collection-4.webp"
+              alt="Fine jewelry"
+            /><span>Fine Jewelry</span><small>View all</small></a
+          >
+          <div>
+            <h3>Fine Jewelry</h3>
+            <ul>
+              <li><a href="#collections">Bracelets</a></li>
+              <li><a href="#collections">Earrings</a></li>
+              <li><a href="#collections">Necklaces</a></li>
+              <li><a href="#collections">Rings</a></li>
+              <li>
+                <a href="#collections"><strong>View All</strong></a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Details</h3>
+            <ul>
+              <li><a href="#collections">Crystal Stones</a></li>
+              <li><a href="#collections">Statement Pieces</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Featured designer</h3>
+            <ul>
+              <li><a href="#popular-brands">Najma Collection</a></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+      <div class="bt-overlay" data-close-ui></div>
+      <aside class="bt-drawer bt-drawer--left" id="bt-search">
+        <div class="bt-drawer__head">
+          <h2>Search Labees</h2>
+          <button class="bt-close" data-close-ui>×</button>
+        </div>
+        <div class="bt-drawer__body">
+          <input
+            class="bt-search-input"
+            type="search"
+            placeholder="Search products and designers"
+            aria-label="Search products"
+          />
+          <div class="bt-filter-chips">
+            <button class="bt-chip is-active" data-filter="All">All</button
+            ><button class="bt-chip" data-filter="Women">Women</button
+            ><button class="bt-chip" data-filter="Men">Men</button
+            ><button class="bt-chip" data-filter="Accessories">
+              Accessories
+            </button>
+          </div>
+          <div class="bt-search-results"></div>
+        </div>
+      </aside>
+      <aside class="bt-drawer" id="bt-cart">
+        <div class="bt-drawer__head">
+          <h2>Your bag</h2>
+          <button class="bt-close" data-close-ui>×</button>
+        </div>
+        <div class="bt-drawer__body"><div data-cart-items></div></div>
+        <div class="bt-drawer__foot">
+          <div class="bt-cart-total">
+            <span>Subtotal</span><span data-cart-total>QAR 0</span>
+          </div>
+          <button class="bt-btn" data-test-checkout>
+            Continue to checkout
+          </button>
+        </div>
+      </aside>
+      <aside class="bt-drawer" id="bt-favorites">
+        <div class="bt-drawer__head">
+          <h2>Your favorites</h2>
+          <button class="bt-close" data-close-ui>×</button>
+        </div>
+        <div class="bt-drawer__body"><div data-favorite-items></div></div>
+      </aside>
+      <div class="bt-modal bt-category" id="bt-category" aria-hidden="true">
+        <button class="bt-view-back" data-view-back aria-label="Go back">
+          ←
+        </button>
+        <button
+          class="bt-close bt-modal__close"
+          data-close-ui
+          aria-label="Close category"
+        >
+          ×
+        </button>
+        <div class="bt-category__hero">
+          <img
+            data-category-image
+            src="assets/boutique/collection-1.webp"
+            alt=""
+          />
+          <div class="bt-category__hero-copy">
+            <img class="bt-category__brand-logo" data-category-logo alt="" hidden />
+            <p class="bt-category__eyebrow" data-category-department>Women</p>
+            <h1 data-category-title>Shop Women</h1>
+            <p data-category-description>
+              Discover a curated selection from independent designers in Qatar.
+            </p>
+            <button class="bt-brand-follow" data-category-follow hidden>
+              Follow
+            </button>
+          </div>
+        </div>
+        <div class="bt-category__body">
+          <div class="bt-category__toolbar">
+            <p><span data-category-count>0</span> curated pieces</p>
+            <button class="bt-link" data-category-all>
+              View all in department
+            </button>
+          </div>
+          <div class="bt-category__catalog">
+            <aside class="bt-catalog-filters" data-catalog-filters>
+              <div class="bt-filter-head">
+                <strong>FILTERS</strong
+                ><button type="button" data-filter-clear>Clear all</button>
+              </div>
+              <div class="bt-filter-group">
+                <h3>Product categories</h3>
+                <div data-filter-categories></div>
+              </div>
+              <div class="bt-filter-group">
+                <h3>Color</h3>
+                <div class="bt-filter-colors">
+                  <button data-color="black" aria-label="Black"></button
+                  ><button data-color="white" aria-label="White"></button
+                  ><button data-color="beige" aria-label="Beige"></button
+                  ><button data-color="blue" aria-label="Blue"></button
+                  ><button data-color="pink" aria-label="Pink"></button>
+                </div>
+              </div>
+              <div class="bt-filter-group">
+                <h3>Brands</h3>
+                <input
+                  class="bt-filter-search"
+                  type="search"
+                  placeholder="Search brands"
+                  data-filter-brand-search
+                />
+                <div data-filter-brands></div>
+              </div>
+              <div class="bt-filter-group">
+                <h3>Price</h3>
+                <label class="bt-price-filter"
+                  >Up to <strong data-price-value>QAR 1,000</strong
+                  ><input
+                    type="range"
+                    min="50"
+                    max="1000"
+                    value="1000"
+                    step="25"
+                    data-price-max
+                /></label>
+              </div>
+            </aside>
+            <div class="bt-category__results">
+              <button class="bt-mobile-filter" type="button" data-mobile-filter>
+                ☰ Filter &amp; sort
+              </button>
+              <div class="bt-category__grid" data-category-products></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bt-modal" id="bt-quick" aria-hidden="true">
+        <button class="bt-view-back" data-view-back aria-label="Go back">
+          ←</button
+        ><button class="bt-close bt-modal__close" data-close-ui>×</button>
+        <div class="bt-pdp">
+          <div class="bt-pdp__info">
+            <p class="bt-pdp__brand" data-pdp-brand></p>
+            <h2 data-quick-name></h2>
+            <span class="bt-pdp__sale-badge" data-pdp-sale-badge hidden></span>
+            <div class="bt-pdp__price" data-quick-price></div>
+            <div class="bt-pdp__description" data-pdp-description></div>
+            <div class="bt-pdp__accordions">
+              <div class="bt-pdp__accordion">
+                <button aria-expanded="false">
+                  <span>Size Chart</span><span>＋</span>
+                </button>
+                <div><p>S: 36–38 · M: 40–42 · L: 44–46 · XL: 48–50</p></div>
+              </div>
+              <div class="bt-pdp__accordion">
+                <button aria-expanded="false">
+                  <span>Shipping</span><span>＋</span>
+                </button>
+                <div>
+                  <p>
+                    Delivery is available across Qatar. Final delivery timing is
+                    confirmed at checkout.
+                  </p>
+                </div>
+              </div>
+              <div class="bt-pdp__accordion">
+                <button aria-expanded="false">
+                  <span>Return &amp; Exchange</span><span>＋</span>
+                </button>
+                <div>
+                  <p>
+                    Eligible pieces can be returned or exchanged according to
+                    the selling designer’s policy.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bt-pdp__gallery">
+            <div class="bt-pdp__main">
+              <img data-quick-image alt="" />
+              <button
+                class="bt-pdp__nav bt-pdp__prev"
+                data-pdp-prev
+                aria-label="Previous product image"
+              >
+                ‹
+              </button>
+              <button
+                class="bt-pdp__nav bt-pdp__next"
+                data-pdp-next
+                aria-label="Next product image"
+              >
+                ›
+              </button>
+            </div>
+            <div class="bt-pdp__thumbs" data-pdp-thumbs></div>
+          </div>
+          <div class="bt-pdp__purchase">
+            <div class="bt-option-label">Size</div>
+            <div class="bt-options" data-pdp-sizes></div>
+            <div class="bt-option-label">Color</div>
+            <div class="bt-pdp__colors" data-pdp-colors></div>
+            <p class="bt-pdp__stock" data-pdp-stock role="status"></p>
+            <p class="bt-pdp__order-note" data-pdp-order-note hidden></p>
+            <button class="bt-btn bt-pdp__add" data-quick-add>
+              ADD TO CART
+            </button>
+            <button class="bt-pdp__wish" data-pdp-wish>
+              ♡ ADD TO WISHLIST
+            </button>
+          </div>
+        </div>
+        <div class="bt-pdp__related">
+          <h3>RELATED <strong>PRODUCTS</strong></h3>
+          <div class="bt-products" data-carousel>
+            <button class="bt-carousel-arrow prev">‹</button
+            ><button class="bt-carousel-arrow next">›</button>
+            <div class="bt-products-track" data-pdp-related></div>
+          </div>
+        </div>
+      </div>
+      <div class="bt-modal bt-support" id="bt-support" aria-hidden="true">
+        <button class="bt-close bt-modal__close" data-close-ui aria-label="Close support">×</button>
+        <div class="bt-support__shell">
+          <section class="bt-support__intro">
+            <p class="bt-kicker">LABEES CUSTOMER CARE</p>
+            <h2>How can we help?</h2>
+            <p>Ask about an order, delivery, return, refund, product or your account. Your ticket goes directly to the Labees support inbox.</p>
+            <a class="bt-support__whatsapp" data-support-whatsapp href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <p class="bt-support__contact" data-support-contact>Loading contact details…</p>
+          </section>
+          <section class="bt-support__ticket">
+            <h3>Create a support ticket</h3>
+            <p data-support-auth-note></p>
+            <form data-support-form>
+              <label>What do you need help with?
+                <select name="type" required>
+                  <option value="order_related">My order</option>
+                  <option value="delivery_issue">Delivery issue</option>
+                  <option value="product_quality">Damaged or incorrect item</option>
+                  <option value="refund_request">Return or refund</option>
+                  <option value="payment_issue">Payment issue</option>
+                  <option value="account_issue">Account issue</option>
+                  <option value="general_inquiry">General question</option>
+                </select>
+              </label>
+              <label>Subject<input name="subject" minlength="3" maxlength="200" required placeholder="How can we help?" /></label>
+              <label>Details<textarea name="description" minlength="10" maxlength="2000" required placeholder="Tell us what happened and include your order number if relevant."></textarea></label>
+              <label>Order ID <span>(optional)</span><input name="relatedOrderId" pattern="[0-9a-fA-F]{24}" placeholder="24-character order ID" /></label>
+              <button class="bt-btn" type="submit">Send to Labees Support</button>
+              <p class="bt-support__status" data-support-status role="status" aria-live="polite"></p>
+            </form>
+            <div class="bt-support__tickets" data-support-tickets></div>
+          </section>
+        </div>
+      </div>
+      <div class="bt-modal" id="bt-login">
+        <button class="bt-close bt-modal__close" data-close-ui>×</button>
+        <div class="bt-login-panel">
+          <h2>Welcome to Labees</h2>
+          <p>Sign in to access your bag, favorites and order history.</p>
+        </div>
+      </div>
+      <div class="bt-modal bt-checkout" id="bt-checkout" aria-hidden="true">
+        <button
+          class="bt-view-back"
+          data-checkout-back
+          aria-label="Back to bag"
+        >
+          ←</button
+        ><button class="bt-close bt-modal__close" data-close-ui>×</button>
+        <div class="bt-checkout__shell">
+          <div class="bt-checkout__form">
+            <p class="bt-kicker">SECURE CHECKOUT</p>
+            <h2>Delivery details</h2>
+            <p>
+              Orders are placed with each Labees designer and delivered across
+              Qatar.
+            </p>
+            <form data-checkout-form>
+              <div class="bt-checkout__fields">
+                <label
+                  >Full name<input
+                    required
+                    name="fullName"
+                    autocomplete="name" /></label
+                ><label
+                  >Phone number<input
+                    required
+                    name="phone"
+                    autocomplete="tel"
+                    inputmode="tel" /></label
+                ><label class="wide"
+                  >Street and building<input
+                    required
+                    name="street"
+                    autocomplete="street-address" /></label
+                ><label>City<input required name="city" value="Doha" /></label
+                ><label>Area / district<input name="district" /></label
+                ><label>Building number<input name="buildingNumber" /></label
+                ><label>Floor / apartment<input name="apartmentNumber" /></label
+                ><label class="wide"
+                  >Delivery notes<input name="landmarks"
+                /></label>
+              </div>
+              <section class="bt-address-picker" aria-labelledby="delivery-map-title">
+                <div class="bt-address-picker__head">
+                  <div>
+                    <strong id="delivery-map-title">Choose the exact delivery point</strong>
+                    <p>Click the map, drag the pin, or use your current location.</p>
+                  </div>
+                  <button type="button" class="bt-address-location" data-use-location>
+                    Use my location
+                  </button>
+                </div>
+                <div class="bt-address-map" data-address-map aria-label="Delivery location map"></div>
+                <input type="hidden" name="latitude" />
+                <input type="hidden" name="longitude" />
+                <p class="bt-checkout__location" data-location-status>
+                  Select a pin before placing the order.
+                </p>
+                <div class="bt-address-save">
+                  <label>Address name<input name="addressLabel" value="Home" maxlength="50" /></label>
+                  <label class="bt-address-save__check">
+                    <input type="checkbox" name="saveAddress" checked /> Save this address to my Labees account
+                  </label>
+                </div>
+              </section>
+              <div class="bt-checkout__payment">
+                <strong>Payment</strong>
+                <p>
+                  Cash/card handling follows the available method for each
+                  designer order.
+                </p>
+              </div>
+              <div class="bt-checkout__error" data-checkout-error></div>
+              <button class="bt-btn" type="submit" data-place-order>
+                Place order securely
+              </button>
+            </form>
+          </div>
+          <aside class="bt-checkout__summary">
+            <h3>Order summary</h3>
+            <div data-checkout-items></div>
+            <div class="bt-cart-total">
+              <span>Total</span><strong data-checkout-total>QAR 0</strong>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <div class="bt-toast" role="status" aria-live="polite"></div>
+
+      <!-- ===== 02-video-hero.html ===== -->
+
+      <section class="bt-hero" id="home">
+        <video
+          data-cms-placement="hero"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="assets/boutique/hero-poster.jpg"
+        >
+          <source src="assets/boutique/hero.mp4" type="video/mp4" />
+        </video>
+        <div class="bt-hero__content">
+          <p class="bt-hero__eyebrow" data-cms-subtitle="hero">
+            Purposefully Designed. Consciously Crafted.
+          </p>
+          <h1 data-cms-title="hero">NEW CHAPTER</h1>
+          <a class="bt-btn bt-btn--light" href="#latest-drops" data-cms-link="hero"
+            >Shop Collection</a
+          >
+        </div>
+      </section>
+
+      <!-- ===== 03-countdown.html ===== -->
+
+      <section
+        id="m-section-promotion-countdown-timer"
+        class="m-section m-promotion-countdown-timer m:bg-color-secondary"
+        style="background: rgb(var(--color-background-secondary))"
+        hidden
+        data-saved-sale-section
+      >
+        <div class="container m-section-my">
+          <div
+            class="m-promotion-countdown-timer__wrapper m:flex m:items-center m-section-py m:blocks-radius"
+          >
+            <div
+              class="m-promotion-countdown-timer__text m:column m-richtext m:text-center m:flex-1"
+            >
+              <p class="m-richtext__subtitle h5">Annual Sale Event</p>
+              <h2 class="m-richtext__title h2">Annual Sale Event</h2>
+              <div class="m-richtext__description rte">
+                <p>Get 20% OFF selected items. Limited time only.</p>
+              </div>
+            </div>
+            <div
+              class="m-promotion-countdown-timer__countdown m:column m:display-flex m:justify-center m:flex-1"
+            >
+              <div class="m-flashsale-countdown">
+                <div class="m-flashsale-countdown__wrapper">
+                  <div class="m-flashsale-countdown__box">
+                    <span class="m-flashsale-countdown__digit">12</span>
+                    <span class="m-flashsale-countdown__label">Days</span>
+                  </div>
+                  <div class="m-flashsale-countdown__separator">:</div>
+                  <div class="m-flashsale-countdown__box">
+                    <span class="m-flashsale-countdown__digit">08</span>
+                    <span class="m-flashsale-countdown__label">Hours</span>
+                  </div>
+                  <div class="m-flashsale-countdown__separator">:</div>
+                  <div class="m-flashsale-countdown__box">
+                    <span class="m-flashsale-countdown__digit">45</span>
+                    <span class="m-flashsale-countdown__label">Mins</span>
+                  </div>
+                  <div class="m-flashsale-countdown__separator">:</div>
+                  <div class="m-flashsale-countdown__box">
+                    <span class="m-flashsale-countdown__digit">30</span>
+                    <span class="m-flashsale-countdown__label">Secs</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="m-promotion-countdown-timer__button m:column m:text-center m:flex-1"
+            >
+              <a href="#" class="m-button m-button--primary">Shop The Sale</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 04-rich-text.html ===== -->
+
+      <section class="bt-story bt-section">
+        <figure class="bt-float bt-float--1">
+          <img
+            data-cms-placement="storyPrimary"
+            src="assets/boutique/rich-1.webp"
+            alt="Labees natural-fibre collection"
+          />
+        </figure>
+        <figure class="bt-float bt-float--2">
+          <img
+            data-cms-placement="storySecondary"
+            src="assets/boutique/rich-2.webp"
+            alt="Labees considered details"
+          />
+        </figure>
+        <figure class="bt-float bt-float--3">
+          <img
+            data-cms-placement="storyTertiary"
+            src="assets/boutique/rich-3.webp"
+            alt="Labees editorial styling"
+          />
+        </figure>
+        <div class="bt-story__copy bt-reveal">
+          <p class="bt-kicker">The product idea</p>
+          <h2>
+            Fashion with a focus on thoughtful materials, local designers and
+            less waste.
+          </h2>
+          <a class="bt-btn" href="#latest-drops">View All Collection</a>
+        </div>
+      </section>
+
+      <!-- ===== 05-new-arrivals.html ===== -->
+
+      <section class="bt-section bt-arrivals" id="latest-drops">
+        <div class="bt-arrivals-grid">
+          <article class="bt-arrival bt-reveal">
+            <video
+              data-cms-placement="newArrivalPrimary"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="assets/boutique/new-arrival-poster.jpg"
+            >
+              <source src="assets/boutique/new-arrival.mp4" type="video/mp4" />
+            </video>
+            <div class="bt-arrival__copy">
+              <small>Latest Drops</small>
+              <h3>Filled Shirt Jacket</h3>
+              <a
+                class="bt-btn bt-btn--light"
+                href="#product/long-sleeve-shirt"
+                data-editorial-product="long-sleeve-shirt"
+                >Shop Now</a
+              >
+            </div>
+          </article>
+          <article class="bt-arrival bt-reveal">
+            <img data-cms-placement="newArrivalSecondary" src="assets/boutique/new-bomber.jpg" alt="Oversize Bomber" />
+            <div class="bt-arrival__copy">
+              <small>Latest Drops</small>
+              <h3>Oversize Bomber</h3>
+              <a
+                class="bt-btn bt-btn--light"
+                href="#product/oversize-bomber-jacket"
+                data-editorial-product="oversize-bomber-jacket"
+                >Shop Now</a
+              >
+            </div>
+          </article>
+          <article class="bt-arrival bt-reveal">
+            <img data-cms-placement="newArrivalTertiary" src="assets/boutique/new-jean.webp" alt="Straight Jean" />
+            <div class="bt-arrival__copy">
+              <small>Latest Drops</small>
+              <h3>Straight Jean</h3>
+              <a
+                class="bt-btn bt-btn--light"
+                href="#product/wide-leg-tailored"
+                data-editorial-product="wide-leg-tailored"
+                >Shop Now</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== 06-highlights-1.html ===== -->
+
+      <section class="bt-section" id="hot-picks">
+        <div class="bt-section-head bt-reveal">
+          <div>
+            <p class="bt-kicker">Curated for Labees</p>
+            <h2 class="bt-heading">Hot Picks</h2>
+          </div>
+          <a class="bt-link" href="#latest-drops">Shop All Items →</a>
+        </div>
+        <div class="bt-products" data-carousel>
+          <button class="bt-carousel-arrow prev" aria-label="Previous products">
+            ‹</button
+          ><button class="bt-carousel-arrow next" aria-label="Next products">
+            ›
+          </button>
+          <div class="bt-products-track">
+            <article class="bt-product">
+              <div class="bt-product__media">
+                <img
+                  class="bt-main"
+                  src="assets/boutique/p1.webp"
+                  alt="Oversize Bomber Jacket"
+                /><img
+                  class="bt-hover"
+                  src="assets/boutique/p1-hover.webp"
+                  alt="Model wearing Oversize Bomber Jacket"
+                />
+                <div class="bt-product__actions">
+                  <button class="bt-round" aria-label="Favorite">♡</button
+                  ><button class="bt-round" aria-label="Quick view">◉</button>
+                </div>
+                <button class="bt-product__choose">Select options</button>
+              </div>
+              <div class="bt-product__info">
+                <h3 class="bt-product__name">Oversize Bomber Jacket</h3>
+                <div class="bt-price">QAR 288</div>
+                <div class="bt-swatches">
+                  <i class="bt-swatch" style="background: #050505"></i>
+                </div>
+              </div>
+            </article>
+            <article class="bt-product">
+              <div class="bt-product__media">
+                <img
+                  class="bt-main"
+                  src="assets/boutique/p2.webp"
+                  alt="Long Sleeve Shirt"
+                /><img
+                  class="bt-hover"
+                  src="assets/boutique/p2-hover.webp"
+                  alt="Model wearing Long Sleeve Shirt"
+                />
+                <div class="bt-product__actions">
+                  <button class="bt-round" aria-label="Favorite">♡</button
+                  ><button class="bt-round" aria-label="Quick view">◉</button>
+                </div>
+                <button class="bt-product__choose">Select options</button>
+              </div>
+              <div class="bt-product__info">
+                <h3 class="bt-product__name">Long Sleeve Shirt</h3>
+                <div class="bt-price">QAR 197</div>
+                <div class="bt-swatches">
+                  <i class="bt-swatch" style="background: #f2f0df"></i>
+                </div>
+              </div>
+            </article>
+            <article class="bt-product">
+              <div class="bt-product__media">
+                <img
+                  class="bt-main"
+                  src="assets/boutique/p3.webp"
+                  alt="Cotton Trench Coat"
+                /><img
+                  class="bt-hover"
+                  src="assets/boutique/p3-hover.webp"
+                  alt="Model wearing Cotton Trench Coat"
+                />
+                <div class="bt-product__actions">
+                  <button class="bt-round" aria-label="Favorite">♡</button
+                  ><button class="bt-round" aria-label="Quick view">◉</button>
+                </div>
+                <button class="bt-product__choose">Select options</button>
+              </div>
+              <div class="bt-product__info">
+                <h3 class="bt-product__name">Cotton Trench Coat</h3>
+                <div class="bt-price">QAR 288</div>
+                <div class="bt-swatches">
+                  <i class="bt-swatch" style="background: #ad865b"></i
+                  ><i class="bt-swatch" style="background: #e8dfcf"></i
+                  ><i class="bt-swatch" style="background: #050505"></i>
+                </div>
+              </div>
+            </article>
+            <article class="bt-product">
+              <div class="bt-product__media">
+                <img
+                  class="bt-main"
+                  src="assets/boutique/p4.webp"
+                  alt="Round Neck Sweater"
+                /><img
+                  class="bt-hover"
+                  src="assets/boutique/p4-hover.webp"
+                  alt="Model wearing Round Neck Sweater"
+                />
+                <div class="bt-product__actions">
+                  <button class="bt-round" aria-label="Favorite">♡</button
+                  ><button class="bt-round" aria-label="Quick view">◉</button>
+                </div>
+                <button class="bt-product__choose">Select options</button>
+              </div>
+              <div class="bt-product__info">
+                <h3 class="bt-product__name">Round Neck Sweater</h3>
+                <div class="bt-price">QAR 288</div>
+                <div class="bt-swatches">
+                  <i class="bt-swatch" style="background: #8a6e52"></i>
+                </div>
+              </div>
+            </article>
+            <article class="bt-product">
+              <div class="bt-product__media">
+                <img
+                  class="bt-main"
+                  src="assets/boutique/p5.webp"
+                  alt="Ribbed Knit Boat"
+                /><img
+                  class="bt-hover"
+                  src="assets/boutique/p5-hover.webp"
+                  alt="Model wearing Ribbed Knit Boat"
+                />
+                <div class="bt-product__actions">
+                  <button class="bt-round" aria-label="Favorite">♡</button
+                  ><button class="bt-round" aria-label="Quick view">◉</button>
+                </div>
+                <button class="bt-product__choose">Select options</button>
+              </div>
+              <div class="bt-product__info">
+                <h3 class="bt-product__name">Ribbed Knit Boat</h3>
+                <div class="bt-price">QAR 288</div>
+                <div class="bt-swatches">
+                  <i class="bt-swatch" style="background: #111"></i
+                  ><i class="bt-swatch" style="background: #ddd"></i>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="bt-section" id="available-now">
+        <div class="bt-section-head bt-reveal">
+          <div>
+            <p class="bt-kicker">Connected to our designers</p>
+            <h2 class="bt-heading">Available Now</h2>
+          </div>
+          <a class="bt-link" href="#collections">Explore live products →</a>
+        </div>
+        <div class="bt-products" data-carousel>
+          <button class="bt-carousel-arrow prev" aria-label="Previous available products">‹</button>
+          <button class="bt-carousel-arrow next" aria-label="Next available products">›</button>
+          <div class="bt-products-track">
+            <p class="bt-products-loading">Loading products from Labees designers…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 07-shop-look.html ===== -->
+
+      <section class="bt-look">
+        <div class="bt-look__video">
+          <video
+            data-cms-placement="shopTheLook"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="assets/boutique/shop-look-poster.jpg"
+          >
+            <source src="assets/boutique/shop-look.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="bt-look__side bt-reveal">
+          <div class="bt-section-head">
+            <p class="bt-kicker">Favorite products</p>
+            <h2 class="bt-heading">Shop this look</h2>
+          </div>
+          <div class="bt-look__products">
+            <article class="bt-product">
+              <div class="bt-product__media">
+                <img
+                  class="bt-main"
+                  src="assets/boutique/p3.webp"
+                  alt="Cotton Trench Coat"
+                /><img
+                  class="bt-hover"
+                  src="assets/boutique/p3-hover.webp"
+                  alt="Model wearing Cotton Trench Coat"
+                />
+              </div>
+              <div class="bt-product__info">
+                <h3 class="bt-product__name">Cotton Trench Coat</h3>
+                <div class="bt-price">QAR 288</div>
+                <div class="bt-swatches">
+                  <i class="bt-swatch" style="background: #ad865b"></i
+                  ><i class="bt-swatch" style="background: #e8dfcf"></i
+                  ><i class="bt-swatch" style="background: #050505"></i>
+                </div>
+              </div>
+            </article>
+            <article class="bt-product">
+              <div class="bt-product__media">
+                <img
+                  class="bt-main"
+                  src="assets/boutique/look-p2.webp"
+                  alt="Ribbed Knit Boat"
+                /><img
+                  class="bt-hover"
+                  src="assets/boutique/look-p2-hover.webp"
+                  alt="Model wearing Ribbed Knit Boat"
+                />
+              </div>
+              <div class="bt-product__info">
+                <h3 class="bt-product__name">Ribbed Knit Boat</h3>
+                <div class="bt-price">QAR 288</div>
+                <div class="bt-swatches">
+                  <i class="bt-swatch" style="background: #111"></i
+                  ><i class="bt-swatch" style="background: #ddd"></i>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="bt-look__pager">‹ &nbsp; 1/2 &nbsp; ›</div>
+        </div>
+      </section>
+
+      <!-- ===== 08-showcase.html ===== -->
+
+      <section class="bt-showcase" id="collections">
+        <h2 class="bt-heading">Shop by Collection</h2>
+        <div class="bt-showcase__tabs">
+          <button class="bt-showcase__tab active">
+            Women <span class="bt-showcase__arrow">→</span>
+          </button>
+          <button class="bt-showcase__tab">
+            Men <span class="bt-showcase__arrow">→</span>
+          </button>
+          <button class="bt-showcase__tab">
+            Kids <span class="bt-showcase__arrow">→</span>
+          </button>
+        </div>
+        <div
+          class="bt-showcase__panel active"
+          data-collection-department="women"
+          role="link"
+          tabindex="0"
+          aria-label="Shop the Women collection"
+        >
+          <img
+            class="bt-showcase__img"
+            data-cms-placement="collectionWomen"
+            src="assets/boutique/collection-1.webp"
+            alt="Women collection"
+          /><img
+            class="bt-showcase__img"
+            data-cms-placement="collectionWomenTwo"
+            src="assets/boutique/collection-2.webp"
+            alt="Women footwear"
+          /><img
+            class="bt-showcase__img"
+            data-cms-placement="collectionWomenThree"
+            src="assets/boutique/collection-3.webp"
+            alt="Women outerwear"
+          />
+        </div>
+        <div
+          class="bt-showcase__panel"
+          data-collection-department="men"
+          role="link"
+          tabindex="-1"
+          aria-label="Shop the Men collection"
+        >
+          <img
+            class="bt-showcase__img"
+            data-cms-placement="collectionMen"
+            src="assets/boutique/collection-4.webp"
+            alt="Men collection"
+          /><img
+            class="bt-showcase__img"
+            data-cms-placement="collectionMenTwo"
+            src="assets/boutique/collection-5.webp"
+            alt="Men footwear"
+          /><img
+            class="bt-showcase__img"
+            data-cms-placement="collectionMenThree"
+            src="assets/boutique/collection-6.webp"
+            alt="Men essentials"
+          />
+        </div>
+        <div
+          class="bt-showcase__panel"
+          data-collection-department="kids"
+          role="link"
+          tabindex="-1"
+          aria-label="Shop the Kids collection"
+        >
+          <img
+            class="bt-showcase__img"
+            data-cms-placement="collectionKids"
+            src="assets/boutique/collection-7.webp"
+            alt="Kids collection"
+          /><img
+            class="bt-showcase__img"
+            data-cms-placement="collectionKidsTwo"
+            src="assets/boutique/collection-8.webp"
+            alt="Accessories"
+          /><img
+            class="bt-showcase__img"
+            data-cms-placement="collectionKidsThree"
+            src="assets/boutique/collection-9.webp"
+            alt="Outerwear"
+          />
+        </div>
+      </section>
+
+      <!-- ===== 08a-popular-brands.html ===== -->
+
+      <section class="bt-campaigns" aria-label="Labees campaigns">
+        <button
+          class="bt-campaign bt-campaign--curated"
+          data-campaign="curated"
+        >
+          <img
+            data-cms-placement="campaignPrimary"
+            src="assets/boutique/lookbook.webp"
+            alt="Curated fashion selected by Labees"
+          /><span
+            ><small>THE LABEES EDIT</small><strong>CURATED BY LABEES</strong
+            ><em>SHOP THE EDIT →</em></span
+          >
+        </button>
+        <button
+          class="bt-campaign bt-campaign--sale"
+          data-campaign="sale"
+          hidden
+          data-saved-sale-section
+        >
+          <img
+            data-cms-placement="campaignSecondary"
+            src="assets/boutique/dress-1.jpg"
+            alt="Labees products on sale"
+          /><span
+            ><small>LIMITED-TIME OFFERS</small><strong>ON SALE</strong
+            ><em>SHOP SALE →</em></span
+          >
+        </button>
+      </section>
+
+      <section class="bt-section bt-brands" id="popular-brands">
+        <div class="bt-section-head bt-reveal">
+          <div>
+            <p class="bt-kicker">Discover local designers</p>
+            <h2 class="bt-heading">Popular Brands in Qatar</h2>
+          </div>
+          <a class="bt-link" href="#popular-brands">View all designers →</a>
+        </div>
+        <div class="bt-brand-grid">
+          <article class="bt-brand-card bt-reveal" data-brand="elegant-abayas">
+            <button class="bt-brand-card__image">
+              <img
+                src="assets/boutique/collection-1.webp"
+                alt="Elegant Abayas"
+              /><span>EA</span>
+            </button>
+            <div class="bt-brand-card__body">
+              <h3>Elegant Abayas</h3>
+              <p>Refined silhouettes and modern detailing.</p>
+              <button class="bt-brand-follow" data-follow-brand>Follow</button>
+            </div>
+          </article>
+          <article class="bt-brand-card bt-reveal" data-brand="desert-rose">
+            <button class="bt-brand-card__image">
+              <img src="assets/boutique/dress-1.jpg" alt="Desert Rose" /><span
+                >DR</span
+              >
+            </button>
+            <div class="bt-brand-card__body">
+              <h3>Desert Rose</h3>
+              <p>Dresses made for memorable evenings.</p>
+              <button class="bt-brand-follow" data-follow-brand>Follow</button>
+            </div>
+          </article>
+          <article class="bt-brand-card bt-reveal" data-brand="noor-modest">
+            <button class="bt-brand-card__image">
+              <img src="assets/boutique/lookbook.webp" alt="Noor Modest" /><span
+                >NM</span
+              >
+            </button>
+            <div class="bt-brand-card__body">
+              <h3>Noor Modest</h3>
+              <p>Easy sets, knits and thoughtful staples.</p>
+              <button class="bt-brand-follow" data-follow-brand>Follow</button>
+            </div>
+          </article>
+          <article
+            class="bt-brand-card bt-reveal"
+            data-brand="al-noor-menswear"
+          >
+            <button class="bt-brand-card__image">
+              <img
+                src="assets/boutique/collection-9.webp"
+                alt="Al-Noor Menswear"
+              /><span>AN</span>
+            </button>
+            <div class="bt-brand-card__body">
+              <h3>Al-Noor Menswear</h3>
+              <p>Thobes, tailoring and modern essentials.</p>
+              <button class="bt-brand-follow" data-follow-brand>Follow</button>
+            </div>
+          </article>
+          <article class="bt-brand-card bt-reveal" data-brand="rimal-kids">
+            <button class="bt-brand-card__image">
+              <img
+                src="assets/boutique/collection-7.webp"
+                alt="Rimal Kids"
+              /><span>RK</span>
+            </button>
+            <div class="bt-brand-card__body">
+              <h3>Rimal Kids</h3>
+              <p>Comfortable pieces for girls and boys.</p>
+              <button class="bt-brand-follow" data-follow-brand>Follow</button>
+            </div>
+          </article>
+          <article
+            class="bt-brand-card bt-reveal"
+            data-brand="najma-collection"
+          >
+            <button class="bt-brand-card__image">
+              <img
+                src="assets/boutique/collection-4.webp"
+                alt="Najma Collection"
+              /><span>NC</span>
+            </button>
+            <div class="bt-brand-card__body">
+              <h3>Najma Collection</h3>
+              <p>Distinctive jewelry and finishing touches.</p>
+              <button class="bt-brand-follow" data-follow-brand>Follow</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== 09-highlights-2.html ===== -->
+
+      <section class="bt-section" id="latest-curation">
+        <div class="bt-section-head bt-reveal">
+          <div>
+            <p class="bt-kicker">Fresh from Labees designers</p>
+            <h2 class="bt-heading">Latest Drops</h2>
+          </div>
+          <a class="bt-link" href="#collections">Shop All Items →</a>
+        </div>
+        <div class="bt-products" data-carousel>
+          <button class="bt-carousel-arrow prev" aria-label="Previous products">
+            ‹</button
+          ><button class="bt-carousel-arrow next" aria-label="Next products">
+            ›
+          </button>
+          <div class="bt-products-track">
+            <article class="bt-product">
+              <div class="bt-product__media">
+                <img
+                  class="bt-main"
+                  src="assets/boutique/p3.webp"
+                  alt="Long Soft Coat"
+                /><img
+                  class="bt-hover"
+                  src="assets/boutique/p3-hover.webp"
+                  alt="Model wearing Long Soft Coat"
+                />
+                <div class="bt-product__actions">
+                  <button class="bt-round">♡</button
+                  ><button class="bt-round">◉</button>
+                </div>
+                <button class="bt-product__choose">Select options</button>
+              </div>
+              <div class="bt-product__info">
+                <h3 class="bt-product__name">Long Soft Coat</h3>
+                <div class="bt-price">QAR 288</div>
+                <div class="bt-swatches">
+                  <i class="bt-swatch" style="background: #ddd"></i
+                  ><i class="bt-swatch" style="background: #c2b3ba"></i>
+                </div>
+              </div>
+            </article>
+            <article class="bt-product">
+              <div class="bt-product__media">
+                <img
+                  class="bt-main"
+                  src="assets/boutique/s2p2.webp"
+                  alt="Wide-leg Tailored"
+                /><img
+                  class="bt-hover"
+                  src="assets/boutique/s2p2-hover.webp"
+                  alt="Model wearing Wide-leg Tailored"
+                />
+                <div class="bt-product__actions">
+                  <button class="bt-round">♡</button
+                  ><button class="bt-round">◉</button>
+                </div>
+                <button class="bt-product__choose">Select options</button>
+              </div>
+              <div class="bt-product__info">
+                <h3 class="bt-product__name">Wide-leg Tailored</h3>
+                <div class="bt-price">QAR 288</div>
+                <div class="bt-swatches">
+                  <i class="bt-swatch" style="background: #ddd"></i>
+                </div>
+              </div>
+            </article>
+            <article class="bt-product">
+              <div class="bt-product__media">
+                <img
+                  class="bt-main"
+                  src="assets/boutique/s2p3.webp"
+                  alt="Short Fitted"
+                /><img
+                  class="bt-hover"
+                  src="assets/boutique/s2p3-hover.webp"
+                  alt="Model wearing Short Fitted"
+                />
+                <div class="bt-product__actions">
+                  <button class="bt-round">♡</button
+                  ><button class="bt-round">◉</button>
+                </div>
+                <button class="bt-product__choose">Select options</button>
+              </div>
+              <div class="bt-product__info">
+                <h3 class="bt-product__name">Short Fitted</h3>
+                <div class="bt-price">QAR 288</div>
+                <div class="bt-swatches">
+                  <i class="bt-swatch" style="background: #ddd"></i>
+                </div>
+              </div>
+            </article>
+            <article class="bt-product">
+              <div class="bt-product__media">
+                <img
+                  class="bt-main"
+                  src="assets/boutique/p5.webp"
+                  alt="Relaxed-Fit Masculine"
+                /><img
+                  class="bt-hover"
+                  src="assets/boutique/p5-hover.webp"
+                  alt="Model wearing Relaxed-Fit Masculine"
+                />
+                <div class="bt-product__actions">
+                  <button class="bt-round">♡</button
+                  ><button class="bt-round">◉</button>
+                </div>
+                <button class="bt-product__choose">Select options</button>
+              </div>
+              <div class="bt-product__info">
+                <h3 class="bt-product__name">Relaxed-Fit Masculine</h3>
+                <div class="bt-price">QAR 252</div>
+                <div class="bt-swatches">
+                  <i class="bt-swatch" style="background: #8b735d"></i>
+                </div>
+              </div>
+            </article>
+            <article class="bt-product">
+              <div class="bt-product__media">
+                <img
+                  class="bt-main"
+                  src="assets/boutique/s2p7.webp"
+                  alt="Platform Sandals"
+                /><img
+                  class="bt-hover"
+                  src="assets/boutique/s2p7-hover.webp"
+                  alt="Platform Sandals detail"
+                />
+                <div class="bt-product__actions">
+                  <button class="bt-round">♡</button
+                  ><button class="bt-round">◉</button>
+                </div>
+                <button class="bt-product__choose">Select options</button>
+              </div>
+              <div class="bt-product__info">
+                <h3 class="bt-product__name">Platform Sandals</h3>
+                <div class="bt-price">QAR 164</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 10-dress-edit.html ===== -->
+
+      <section class="bt-section bt-dress">
+        <div class="bt-dress__copy bt-reveal">
+          <p class="bt-kicker">The Dress Edit</p>
+          <h2>Dresses you’ll turn to again and again.</h2>
+          <p>
+            Discover occasionwear and considered everyday pieces from Labees
+            designers across Qatar.
+          </p>
+          <a class="bt-btn" href="#latest-curation">Shop Collection</a>
+        </div>
+        <div class="bt-dress__media bt-reveal">
+          <img data-cms-placement="dressPrimary" src="assets/boutique/dress-1.jpg" alt="Labees dress edit" /><img
+            data-cms-placement="dressSecondary"
+            src="assets/boutique/dress-2.jpg"
+            alt="Labees coordinated neutral set"
+          />
+        </div>
+      </section>
+
+      <!-- ===== 12-lookbook.html ===== -->
+
+      <section class="bt-lookbook">
+        <img
+          data-cms-placement="lookbookPrimary"
+          src="assets/boutique/lookbook.webp"
+          alt="Labees editorial lookbook"
+        />
+        <button
+          class="bt-hotspot bt-hotspot--1"
+          aria-label="View Contrast Pinstripe"
+        ></button
+        ><button
+          class="bt-hotspot bt-hotspot--2"
+          aria-label="View Oversize Short Sleeve"
+        ></button>
+        <article class="bt-hotcard">
+          <img
+            data-cms-placement="lookbookSecondary"
+            src="assets/boutique/lookbook-p1.webp"
+            alt="Contrast Pinstripe"
+          />
+          <h4>Contrast Pinstripe</h4>
+          <p>QAR 193</p>
+          <div class="bt-swatches">
+            <i class="bt-swatch" style="background: #8a6e52"></i>
+          </div>
+        </article>
+        <div class="bt-lookbook__nav">
+          <button data-lookbook-prev aria-label="Previous lookbook product">
+            ‹</button
+          ><span data-lookbook-page>1/2</span
+          ><button data-lookbook-next aria-label="Next lookbook product">
+            ›
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== 13-testimonials.html ===== -->
+
+      <section class="bt-section bt-testimonials">
+        <div class="bt-section-head bt-reveal">
+          <div>
+            <p class="bt-kicker">From the Labees community</p>
+            <h2 class="bt-heading">The reviews are in</h2>
+          </div>
+        </div>
+        <div class="bt-testimonial-grid">
+          <article class="bt-quote bt-reveal">
+            <img
+              data-cms-placement="testimonialOne"
+              src="assets/boutique/testimonial-1.webp"
+              alt="Labees customer style"
+            />
+            <div class="bt-stars">★★★★★</div>
+            <blockquote>
+              “The quality feels considered and the fit was exactly as
+              described.”
+            </blockquote>
+            <cite>Amal D. — Doha</cite>
+          </article>
+          <article class="bt-quote bt-reveal">
+            <img
+              data-cms-placement="testimonialTwo"
+              src="assets/boutique/testimonial-2.webp"
+              alt="Labees customer style"
+            />
+            <div class="bt-stars">★★★★★</div>
+            <blockquote>
+              “I found a local designer I now wear for every occasion.”
+            </blockquote>
+            <cite>Noor A. — Al Rayyan</cite>
+          </article>
+          <article class="bt-quote bt-reveal">
+            <img
+              data-cms-placement="testimonialThree"
+              src="assets/boutique/testimonial-3.webp"
+              alt="Labees customer style"
+            />
+            <div class="bt-stars">★★★★★</div>
+            <blockquote>
+              “Beautiful packaging, quick delivery and an effortless shopping
+              experience.”
+            </blockquote>
+            <cite>Mariam K. — Lusail</cite>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== 14-journal.html ===== -->
+
+      <section class="bt-section" id="journal">
+        <div class="bt-section-head bt-reveal">
+          <h2 class="bt-heading">Labees stories</h2>
+          <a class="bt-link" href="#journal">View All Posts →</a>
+        </div>
+        <div class="bt-blog-grid">
+          <article class="bt-article bt-reveal">
+            <img
+              data-cms-placement="journalOne"
+              src="assets/boutique/blog-1.webp"
+              alt="Essential winter layering"
+            /><small>Fashion tip</small>
+            <h3>Essential winter layering</h3>
+          </article>
+          <article class="bt-article bt-reveal">
+            <img
+              data-cms-placement="journalTwo"
+              src="assets/boutique/blog-2.webp"
+              alt="Refresh your wardrobe responsibly"
+            /><small>Lifestyle</small>
+            <h3>In with the new, out with the old</h3>
+          </article>
+          <article class="bt-article bt-reveal">
+            <img
+              data-cms-placement="journalThree"
+              src="assets/boutique/blog-3.webp"
+              alt="How to care for cotton"
+            /><small>Fashion tip</small>
+            <h3>How to care for your cotton</h3>
+          </article>
+          <article class="bt-article bt-reveal">
+            <img
+              data-cms-placement="journalFour"
+              src="assets/boutique/blog-4.webp"
+              alt="How to care for leather"
+            /><small>Styles</small>
+            <h3>How to care for your leather goods</h3>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== 15-marquee.html ===== -->
+
+      <section class="bt-marquee" aria-label="Labees values">
+        <div class="bt-marquee__track">
+          <span class="bt-marquee__item"
+            >New Season Essential
+            <img src="assets/boutique/marquee-1.webp" alt="" /></span
+          ><span class="bt-marquee__item"
+            >Purposefully Designed
+            <img src="assets/boutique/marquee-2.webp" alt="" /></span
+          ><span class="bt-marquee__item"
+            >Made for Qatar <img src="assets/boutique/marquee-3.webp" alt=""
+          /></span>
+          <span class="bt-marquee__item"
+            >New Season Essential
+            <img src="assets/boutique/marquee-1.webp" alt="" /></span
+          ><span class="bt-marquee__item"
+            >Purposefully Designed
+            <img src="assets/boutique/marquee-2.webp" alt="" /></span
+          ><span class="bt-marquee__item"
+            >Made for Qatar <img src="assets/boutique/marquee-3.webp" alt=""
+          /></span>
+        </div>
+      </section>
+
+      <!-- ===== 16-newsletter.html ===== -->
+
+      <section class="bt-newsletter bt-reveal">
+        <div class="bt-newsletter__copy">
+          <h2>Let’s get in touch</h2>
+          <p>
+            Sign up for Labees updates and receive the latest drops from Qatar’s
+            designers.
+          </p>
+          <form data-newsletter-form>
+            <input
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              aria-label="Email address"
+              placeholder="Enter your email address"
+            /><button type="submit">Subscribe now</button>
+          </form>
+          <p
+            class="bt-newsletter__status"
+            data-newsletter-status
+            role="status"
+            aria-live="polite"
+          ></p>
+        </div>
+      </section>
+
+      <!-- ===== 17-icon-box.html ===== -->
+
+      <section class="bt-section bt-services">
+        <article class="bt-service bt-reveal" data-open="support" role="button" tabindex="0">
+          <img src="assets/boutique/icon-1.png" alt="Returns" />
+          <h3>Easy Returns</h3>
+          <p>A clear, seamless return process for eligible Labees orders.</p>
+        </article>
+        <article class="bt-service bt-reveal">
+          <img src="assets/boutique/icon-2.png" alt="Trusted designers" />
+          <h3>Trusted Designers</h3>
+          <p>Shop curated brands and independent designers from Qatar.</p>
+        </article>
+        <article class="bt-service bt-reveal" data-open="support" role="button" tabindex="0">
+          <img src="assets/boutique/icon-3.png" alt="Customer service" />
+          <h3>Customer Service</h3>
+          <p>Support for orders, delivery, sizing and your Labees account.</p>
+        </article>
+      </section>
+
+      <!-- ===== 18-footer.html ===== -->
+
+      <footer class="bt-footer">
+        <div class="bt-footer__grid">
+          <div class="bt-footer__brand">
+            <a class="bt-footer__logo" href="#home" aria-label="Labees home">
+              <img
+                src="assets/branding/labees-wordmark-navy.png"
+                alt="Labees"
+              />
+            </a>
+            <p>
+              Qatar’s fashion marketplace for discovering local designers,
+              considered collections and distinctive pieces for every occasion.
+            </p>
+          </div>
+          <div>
+            <h3>Shop</h3>
+            <ul>
+              <li><a href="#latest-drops">Latest Drops</a></li>
+              <li><a href="#hot-picks">Hot Picks</a></li>
+              <li><a href="#collections">Women</a></li>
+              <li><a href="#collections">Men</a></li>
+              <li><a href="#collections">Kids</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Discover</h3>
+            <ul>
+              <li><a href="#collections">Accessories</a></li>
+              <li><a href="#collections">Fine Jewelry</a></li>
+              <li><a href="#journal">Labees Stories</a></li>
+              <li><a href="#home">Popular Brands in Qatar</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Help</h3>
+            <ul>
+              <li><a href="#support" data-support-topic="delivery_issue">Shipping</a></li>
+              <li><a href="#support" data-support-topic="refund_request">Returns</a></li>
+              <li><a href="#support" data-support-topic="general_inquiry">FAQ</a></li>
+              <li><a href="#support" data-support-topic="general_inquiry">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="bt-footer__bottom">
+          <span>© 2026 Labees. All rights reserved.</span
+          ><span>Secure checkout · Qatar delivery</span>
+        </div>
+      </footer>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+    <script src="assets/labees-api.js"></script>
+    <script src="assets/boutique-exact.js"></script>
+    <script>
+      // Remove no-js so any [class^="no-js"] rules relax
+      document.documentElement.classList.remove("no-js");
+
+      // Simple live countdown for the "Annual Sale Event" boxes, if present.
+      (function () {
+        var boxes = document.querySelectorAll(".m-flashsale-countdown__digit");
+        if (boxes.length < 4) return;
+        var target = new Date().getTime() + (12 * 864e5 + 8 * 36e5 + 45 * 6e4); // ~12d 8h 45m out
+        function pad(n) {
+          return (n < 10 ? "0" : "") + n;
+        }
+        function tick() {
+          var d = Math.max(0, target - Date.now());
+          var days = Math.floor(d / 864e5);
+          var hrs = Math.floor((d % 864e5) / 36e5);
+          var mins = Math.floor((d % 36e5) / 6e4);
+          var secs = Math.floor((d % 6e4) / 1e3);
+          boxes[0].textContent = pad(days);
+          boxes[1].textContent = pad(hrs);
+          boxes[2].textContent = pad(mins);
+          boxes[3].textContent = pad(secs);
+        }
+        tick();
+        setInterval(tick, 1000);
+      })();
+    </script>
+  </body>
+</html>

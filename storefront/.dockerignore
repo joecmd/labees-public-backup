@@ -1,0 +1,9 @@
+.chrome-smoke
+.vercel
+build
+test-results
+RECOVERY-MANIFEST.json
+README.md
+middleware.js
+vercel.json
+*.recovery-partial

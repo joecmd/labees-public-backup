@@ -1,0 +1,49 @@
+name: Hosting validation
+
+on:
+  pull_request:
+    paths:
+      - ".firebaserc"
+      - "firebase.json"
+      - "storefront/**"
+      - "dashboard/**"
+      - "scripts/validate-storefront.mjs"
+      - "scripts/build-storefront.mjs"
+      - ".github/workflows/hosting-*.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  storefront:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/validate-storefront.mjs
+      - run: node --check storefront/assets/labees-api.js
+      - run: node --check storefront/server.mjs
+      - name: Check Vercel middleware syntax
+        run: node --input-type=module --check < storefront/middleware.js
+      - run: node scripts/build-storefront.mjs
+
+  portal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.35.1"
+          channel: stable
+          cache: true
+      - working-directory: dashboard
+        run: flutter pub get
+      - working-directory: dashboard
+        run: flutter analyze --no-fatal-warnings --no-fatal-infos
+      - working-directory: dashboard
+        run: >-
+          flutter build web --release
+          --dart-define=API_HOST=https://labees-api-ckrrjnwmfq-ww.a.run.app

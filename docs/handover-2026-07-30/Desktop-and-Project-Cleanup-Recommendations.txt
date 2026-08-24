@@ -1,0 +1,70 @@
+LABEES CLEANUP RECOMMENDATIONS
+Audited: 30 July 2026
+
+Only the two explicitly listed superseded standalone documents were deleted. No source code, builds, signing material, recovery files or historical handoff folders were removed.
+
+SAFE TO DELETE AFTER CLOSING THE RELATED APPLICATION
+
+1. C:\Users\ysoli\Desktop\~$ussef Soliman Lab 5 and 6.docx
+   Microsoft Word lock/owner file. Delete only after the document is closed.
+
+2. C:\Users\ysoli\Desktop\~WRL0003.tmp
+   Temporary Word/Office file. Delete only after Word is closed and the real document opens correctly.
+
+3. Labees main\crash-diagnostics\  (about 270 MB)
+   Temporary Chrome/emulator crash profiles and diagnostics. Safe to remove after the emulator/browser issue is no longer being investigated. They can be recreated.
+
+4. Labees main\dashboard\login-check.png
+5. Labees main\dashboard\vendor-application-check.png
+   Temporary visual-test screenshots. Keep only if they are still needed as evidence.
+
+6. Labees main\firebase_domains_temp.ps1
+   Temporary domain-check helper. Delete after confirming its contents are not part of a needed DNS procedure. The maintained runbook is docs\HOSTING.md.
+
+ARCHIVE FIRST; DO NOT DELETE IMMEDIATELY
+
+1. Labees main\Labees-Pilot.apk  (about 85 MB)
+   Old pilot installation package. Archive with its version/date if testers still use it; otherwise remove after a newer signed build is stored safely.
+
+2. Labees main\REFERENCE-APKS\  (about 93 MB)
+   Historical/reference application packages. Compress and move outside the active repository before deleting; they may be useful for UI comparisons.
+
+3. Labees main\HANDOFF-2026-07-14\ and HANDOFF-AGENT\
+   Older engineering handoffs. Many are superseded, but they contain decision history. Archive as one dated ZIP rather than keeping them in the active worktree.
+
+COMPLETED CLEANUP
+
+1. Labees main\Labees-Tester-Handoff-2026-07-20.html
+2. Labees main\Labees-CTO-Architecture.txt
+   Removed after the updated PDF package and source documents passed review. These were standalone superseded copies, not the maintained HTML sources.
+
+4. Desktop folders such as “DIC Labees files”, “labees-marketplace---1”, “minimog_v5.7.0”, “thememove_minimog” and “landing-page-clean (AI) - Copy”
+   These look like older source/design copies, but ownership and uniqueness were not proven. Compare them with the active “Labees main” repository and back them up before deciding. Do not mass-delete them based only on their names.
+
+KEEP
+
+1. C:\Users\ysoli\Desktop\Labees main\
+   This is the active repository and must not be deleted or reset.
+
+2. C:\Users\ysoli\Desktop\Labees-App-Fonts-For-Designer.zip
+   Current font delivery for the graphic designer.
+
+3. storefront\RECOVERY-MANIFEST.json and storefront\vercel.json
+   Vercel application hosting is no longer intended, but these files preserve storefront recovery history. Keep until the Google DNS cutover and recovery process are formally accepted; then review them in a controlled cleanup commit.
+
+4. infra\dns\, docs\HOSTING.md, firebase.json, .firebaserc and .github\workflows\
+   Current hosting, DNS and deployment sources of truth.
+
+5. Android signing files/keystore and production Firebase configuration
+   Keep securely and backed up. Never email them or commit private signing material to Git.
+
+RECOMMENDED CLEAN STRUCTURE
+
+Desktop\
+  Labees main\                 Active source repository
+  Labees Documentation\       Current approved PDFs
+  Labees Release Archive\     Versioned APK/AAB, checksum and release notes
+  Labees Historical Archive\  Compressed old handoffs/reference builds
+  Labees Design Assets\       Approved brand kit and designer font ZIP
+
+Before deleting any archive candidate, make one external/cloud backup, open the backup, and record what version/date it contains.

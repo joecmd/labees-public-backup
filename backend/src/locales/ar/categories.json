@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "category": "فئة",
+    "categories": "فئات"
+  },
+  "fields": {
+    "slug": "الرابط المختصر",
+    "name": "الاسم",
+    "description": "الوصف",
+    "parent": "الفئة الأساسية",
+    "level": "المستوى",
+    "isActive": "حالة النشاط",
+    "sortOrder": "ترتيب العرض"
+  },
+  "actions": {
+    "createCategory": "إنشاء فئة",
+    "updateCategory": "تحديث فئة",
+    "deleteCategory": "حذف فئة",
+    "getAllCategories": "جلب جميع الفئات",
+    "getCategoryById": "جلب فئة بالمعرف",
+    "getCategoryBySlug": "جلب فئة بالرابط المختصر"
+  },
+  "messages": {
+    "categoryCreated": "تم إنشاء الفئة بنجاح",
+    "categoryUpdated": "تم تحديث الفئة بنجاح",
+    "categoryDeleted": "تم حذف الفئة بنجاح",
+    "cannotDeleteWithChildren": "لا يمكن حذف فئة تحتوي على فئات فرعية. يرجى حذف الفئات الفرعية أولاً.",
+    "maxDepthExceeded": "تم تجاوز الحد الأقصى لعمق الفئات. مسموح بمستويين فقط.",
+    "slugExists": "فئة بهذا الرابط المختصر موجودة بالفعل",
+    "parentNotFound": "الفئة الأساسية غير موجودة",
+    "categoryNotFound": "الفئة غير موجودة",
+    "cannotBeSelfParent": "لا يمكن للفئة أن تكون فئة أساسية لنفسها"
+  },
+  "validation": {
+    "slugRequired": "الرابط المختصر مطلوب",
+    "slugInvalidFormat": "يجب أن يحتوي الرابط المختصر على أحرف صغيرة وأرقام وشرطات فقط",
+    "nameRequired": "اسم الفئة مطلوب",
+    "nameMinLength": "يجب أن يكون اسم الفئة حرف واحد على الأقل",
+    "nameMaxLength": "يجب ألا يتجاوز اسم الفئة 200 حرف",
+    "descriptionMaxLength": "يجب ألا يتجاوز الوصف 1000 حرف",
+    "sortOrderInvalid": "يجب أن يكون ترتيب العرض رقمًا صحيحًا غير سالب"
+  }
+}

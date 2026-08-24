@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  labees-api:
+    container_name: labeesapi
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    env_file:
+      - .env
+    environment:
+      # All values sourced from .env (see .env.example). No secrets committed to the repo.
+      - NODE_ENV=${NODE_ENV:-staging}
+      - PORT=${PORT:-3001}
+      - DB_URL=${DB_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-1d}
+      - HASHING_SALT_ROUNDS=${HASHING_SALT_ROUNDS:-10}
+      - ADMIN_EMAIL=${ADMIN_EMAIL}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - API_URL=${API_URL}
+    restart: unless-stopped

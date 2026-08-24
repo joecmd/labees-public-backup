@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext (http://) traffic is permitted ONLY for local development hosts
+  (private LAN IP ranges + emulator loopback), so a physical device can reach a
+  backend running on your PC over the same Wi-Fi. All other traffic (production
+  / staging over https) keeps the platform default: cleartext denied.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- Android emulator host loopback -->
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <!-- Localhost -->
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+        <!-- Common private LAN ranges (home / office Wi-Fi).
+             Android matches on domain/IP literals, so list the /16-ish roots
+             most likely in use; add your exact IP if it differs. -->
+        <domain includeSubdomains="true">192.168.100.144</domain>
+    </domain-config>
+</network-security-config>

@@ -1,0 +1,54 @@
+# ===== Labees monorepo root .gitignore =====
+# Per-project .gitignore files also apply inside mobile/, dashboard/, backend/.
+
+# ---- Secrets (NEVER commit) ----
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+**/google-services.json
+**/GoogleService-Info.plist
+**/serviceAccount*.json
+**/fcm-*.json
+# Firebase client configuration contains public app identifiers (not server
+# credentials) and must be versioned so release/CI builds are reproducible.
+!mobile/android/app/src/production/google-services.json
+!mobile/ios/Runner/GoogleService-Info.plist
+
+# ---- Node / backend ----
+**/node_modules/
+backend/dist/
+backend/uploads/*
+!backend/uploads/.gitkeep
+npm-debug.log*
+pnpm-debug.log*
+
+# ---- Flutter / Dart (mobile + dashboard) ----
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/build/
+**/.pub-cache/
+**/.pub/
+/.firebase/
+**/.vercel/
+**/*.recovery-partial
+**/*.g.dart.bak
+**/ios/Pods/
+**/ios/.symlinks/
+**/android/.gradle/
+**/android/local.properties
+**/*.iml
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/settings.json
+
+# ---- Local notes not for repo ----
+# Source material / requirements — kept local, not pushed
+notion fixes/

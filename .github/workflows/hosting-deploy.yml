@@ -1,0 +1,112 @@
+name: Deploy Firebase Hosting
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Hosting target to deploy
+        type: choice
+        required: true
+        options:
+          - portal
+          - storefront
+      release:
+        description: Preview channel or live Firebase site
+        type: choice
+        required: true
+        options:
+          - preview
+          - live
+      confirmation:
+        description: Type DEPLOY to continue
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    if: inputs.confirmation == 'DEPLOY'
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.release == 'live' && 'production' || 'preview' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate storefront
+        if: inputs.site == 'storefront'
+        run: |
+          node scripts/validate-storefront.mjs
+          node --check storefront/assets/labees-api.js
+          node --input-type=module --check < storefront/middleware.js
+          node --check storefront/server.mjs
+          node scripts/build-storefront.mjs
+
+      - uses: subosito/flutter-action@v2
+        if: inputs.site == 'portal'
+        with:
+          flutter-version: "3.35.1"
+          channel: stable
+          cache: true
+
+      - name: Build portal
+        if: inputs.site == 'portal'
+        working-directory: dashboard
+        env:
+          FIREBASE_WEB_VAPID_KEY: ${{ secrets.FIREBASE_WEB_VAPID_KEY }}
+        run: |
+          test -n "$FIREBASE_WEB_VAPID_KEY" || (echo "FIREBASE_WEB_VAPID_KEY is not configured" && exit 1)
+          flutter pub get
+          flutter analyze --no-fatal-warnings --no-fatal-infos
+          flutter build web --release \
+            --dart-define=API_HOST=https://labees-api-ckrrjnwmfq-ww.a.run.app \
+            --dart-define=FIREBASE_WEB_VAPID_KEY="$FIREBASE_WEB_VAPID_KEY"
+
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/122730624227/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: github-hosting-deployer@labees-43eaa.iam.gserviceaccount.com
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Deploy protected storefront service
+        if: inputs.site == 'storefront'
+        run: >-
+          gcloud run deploy labees-storefront
+          --source storefront
+          --region me-central1
+          --project labees-43eaa
+          --allow-unauthenticated
+          --set-secrets=LABEES_STOREFRONT_PASSWORD=labees-storefront-password:latest
+          --port=8080
+          --cpu=1
+          --memory=256Mi
+          --concurrency=40
+          --timeout=60
+          --min=0
+          --max=3
+          --quiet
+
+      - run: npm install --global firebase-tools
+
+      - name: Deploy preview channel
+        if: inputs.release == 'preview'
+        run: >-
+          firebase hosting:channel:deploy
+          manual-${{ github.run_number }}
+          --expires 7d
+          --only ${{ inputs.site }}
+          --project labees-43eaa
+
+      - name: Deploy live Firebase site
+        if: inputs.release == 'live'
+        run: >-
+          firebase deploy
+          --only hosting:${{ inputs.site }}
+          --project labees-43eaa

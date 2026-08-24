@@ -1,0 +1,6 @@
+cloudResources:
+  collections:
+    ../postman/collections/Labees API - Gold Standard: 22579338-f7614cc2-7e7c-4c87-83a2-073a512ff9ad
+  environments:
+    ../postman/environments/Local.environment.yaml: 22579338-a26556d7-f117-47b7-af57-2c2cba1c157a
+    ../postman/environments/Staging.environment.yaml: 22579338-8cb75207-7e9f-4cae-ab4a-34d1f38e960c

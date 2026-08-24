@@ -1,0 +1,82 @@
+---
+kind: dns#resourceRecordSet
+name: labees.qa.
+rrdatas:
+- 199.36.158.100
+ttl: 300
+type: A
+---
+kind: dns#resourceRecordSet
+name: labees.qa.
+rrdatas:
+- 0 issue "letsencrypt.org"
+- 0 issue "pki.goog"
+- 0 issue "sectigo.com"
+ttl: 300
+type: CAA
+---
+kind: dns#resourceRecordSet
+name: labees.qa.
+rrdatas:
+- 10 mx.zoho.com.
+- 20 mx2.zoho.com.
+- 50 mx3.zoho.com.
+ttl: 300
+type: MX
+---
+kind: dns#resourceRecordSet
+name: labees.qa.
+rrdatas:
+- '"google-site-verification=kQ5b9u-ih7sAH2fRunMAbvZTGn3XzcdcWnEjKvLzYvo"'
+- '"hosting-site=labees-storefront-43eaa"'
+ttl: 300
+type: TXT
+---
+kind: dns#resourceRecordSet
+name: _acme-challenge.labees.qa.
+rrdatas:
+- '"C_tcUt2zBGzJfCKY1PLct6wsFMFVLaQR9iah6FYKMi8"'
+ttl: 300
+type: TXT
+---
+kind: dns#resourceRecordSet
+name: _acme-challenge.portal.labees.qa.
+rrdatas:
+- '"2KQmvWinxf81XFb0Ca0t6e9vbeUf-DMfwerF7VZesi0"'
+ttl: 300
+type: TXT
+---
+kind: dns#resourceRecordSet
+name: _acme-challenge.www.labees.qa.
+rrdatas:
+- '"E94BJpF2lSvs8fiE0wegG8BMcTbKJ44AElKVA2w-YT8"'
+ttl: 300
+type: TXT
+---
+kind: dns#resourceRecordSet
+name: email.labees.qa.
+rrdatas:
+- '"zoho-verification=zb48533985.zmverify.zoho.com"'
+ttl: 300
+type: TXT
+---
+kind: dns#resourceRecordSet
+name: portal.labees.qa.
+rrdatas:
+- labees-43eaa.web.app.
+ttl: 300
+type: CNAME
+---
+kind: dns#resourceRecordSet
+name: www.labees.qa.
+rrdatas:
+- labees-storefront-43eaa.web.app.
+ttl: 300
+type: CNAME
+---
+kind: dns#resourceRecordSet
+name: zb48533985.labees.qa.
+rrdatas:
+- zmverify.zoho.com.
+ttl: 300
+type: CNAME

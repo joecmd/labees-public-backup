@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "category": "Category",
+    "categories": "Categories"
+  },
+  "fields": {
+    "slug": "Slug",
+    "name": "Name",
+    "description": "Description",
+    "parent": "Parent Category",
+    "level": "Level",
+    "isActive": "Active Status",
+    "sortOrder": "Sort Order"
+  },
+  "actions": {
+    "createCategory": "Create Category",
+    "updateCategory": "Update Category",
+    "deleteCategory": "Delete Category",
+    "getAllCategories": "Get All Categories",
+    "getCategoryById": "Get Category by ID",
+    "getCategoryBySlug": "Get Category by Slug"
+  },
+  "messages": {
+    "categoryCreated": "Category created successfully",
+    "categoryUpdated": "Category updated successfully",
+    "categoryDeleted": "Category deleted successfully",
+    "cannotDeleteWithChildren": "Cannot delete category with children. Please delete children first.",
+    "maxDepthExceeded": "Maximum category depth exceeded. Only 2 levels allowed.",
+    "slugExists": "Category with this slug already exists",
+    "parentNotFound": "Parent category not found",
+    "categoryNotFound": "Category not found",
+    "cannotBeSelfParent": "Category cannot be its own parent"
+  },
+  "validation": {
+    "slugRequired": "Slug is required",
+    "slugInvalidFormat": "Slug must contain only lowercase letters, numbers, and hyphens",
+    "nameRequired": "Category name is required",
+    "nameMinLength": "Category name must be at least 1 character",
+    "nameMaxLength": "Category name must not exceed 200 characters",
+    "descriptionMaxLength": "Description must not exceed 1000 characters",
+    "sortOrderInvalid": "Sort order must be a non-negative integer"
+  }
+}

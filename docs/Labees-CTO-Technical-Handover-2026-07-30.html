@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Labees CTO Technical Handover — 30 July 2026</title>
+  <style>
+    :root { --navy:#263141; --ink:#18202b; --muted:#657080; --paper:#f5f7fa; --line:#dce2e9; --blue:#47759c; --teal:#3f7d78; --amber:#b8782e; --red:#a84a4a; }
+    * { box-sizing:border-box; }
+    @page { size:A4; margin:0; }
+    html, body { margin:0; padding:0; background:#dfe4ea; color:var(--ink); font-family:"Segoe UI", Arial, sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .page { position:relative; width:210mm; min-height:297mm; margin:8mm auto; padding:16mm 16mm 15mm; background:#fff; overflow:hidden; break-after:page; page-break-after:always; }
+    .page:last-child { break-after:auto; page-break-after:auto; }
+    @media print { .page { margin:0; } }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { color:var(--navy); font-size:28pt; line-height:1.06; letter-spacing:-.6pt; }
+    h2 { color:var(--navy); font-size:19pt; line-height:1.15; margin-bottom:7mm; }
+    h3 { color:var(--navy); font-size:11.5pt; margin:4mm 0 2mm; }
+    p,li,td,th { font-size:9.25pt; line-height:1.42; }
+    p { margin-bottom:3mm; }
+    ul,ol { margin:1.5mm 0 3mm 5mm; padding-left:4mm; }
+    li { margin-bottom:1.2mm; }
+    table { width:100%; border-collapse:collapse; margin:3mm 0 5mm; }
+    th { text-align:left; color:#fff; background:var(--navy); padding:2.3mm; font-weight:650; }
+    td { border:1px solid var(--line); padding:2.2mm; vertical-align:top; }
+    tr:nth-child(even) td { background:#f8fafc; }
+    code,.mono { font-family:Consolas,"Courier New",monospace; font-size:8.1pt; overflow-wrap:anywhere; }
+    .eyebrow { color:var(--blue); font-size:8pt; font-weight:750; letter-spacing:1.6px; text-transform:uppercase; }
+    .subtitle { max-width:155mm; color:var(--muted); font-size:13pt; line-height:1.42; }
+    .rule { width:28mm; height:1.2mm; margin:5mm 0 8mm; background:var(--blue); }
+    .folio { position:absolute; left:16mm; right:16mm; bottom:7mm; display:flex; justify-content:space-between; color:#7b8591; font-size:7.5pt; border-top:.25mm solid var(--line); padding-top:2mm; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:4mm; }
+    .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:3.2mm; }
+    .card { border:1px solid var(--line); border-radius:3mm; padding:4mm; background:#fff; break-inside:avoid; page-break-inside:avoid; }
+    .card h3 { margin-top:0; }
+    .soft { background:var(--paper); }
+    .navy { background:var(--navy); color:#fff; border:0; }
+    .navy h3,.navy h2 { color:#fff; }
+    .navy p,.navy li { color:#e7ebf0; }
+    .callout { border-left:1.3mm solid var(--blue); background:#eef4f8; padding:3.5mm 4mm; margin:3mm 0 5mm; break-inside:avoid; }
+    .callout.warn { border-color:var(--amber); background:#fff7eb; }
+    .callout.danger { border-color:var(--red); background:#fff2f2; }
+    .callout.good { border-color:var(--teal); background:#eef8f6; }
+    .tag { display:inline-block; border-radius:10mm; padding:1mm 2.5mm; margin:0 .7mm .7mm 0; background:#e8eef4; color:var(--navy); font-size:7.7pt; font-weight:650; }
+    .status { font-weight:750; }
+    .goodtext { color:var(--teal); } .warntext { color:var(--amber); } .badtext { color:var(--red); }
+    .flow { display:flex; align-items:stretch; gap:2mm; margin:5mm 0; }
+    .node { flex:1; min-width:0; padding:3.2mm 2.5mm; border-radius:2.5mm; border:1px solid var(--line); text-align:center; background:#fff; font-size:8.5pt; font-weight:650; }
+    .node.navy { background:var(--navy); color:#fff; border-color:var(--navy); }
+    .arrow { align-self:center; color:var(--blue); font-size:15pt; font-weight:700; }
+    .stack { display:grid; gap:2.2mm; }
+    .stack .node { text-align:left; }
+    .filetree { background:#111923; color:#dbe5ef; border-radius:3mm; padding:4mm 5mm; white-space:pre-wrap; font:8.5pt/1.55 Consolas,"Courier New",monospace; }
+    .metric { font-size:22pt; font-weight:750; color:var(--navy); }
+    .small { color:var(--muted); font-size:8pt; }
+    .checklist { list-style:none; padding-left:0; margin-left:0; }
+    .checklist li { position:relative; padding-left:6mm; }
+    .checklist li:before { content:"□"; position:absolute; left:0; color:var(--blue); font-weight:800; }
+    .logo { width:61mm; height:auto; }
+    .cover { background:linear-gradient(145deg,#f8fafc 0%,#edf2f6 61%,#dbe5ec 100%); }
+    .cover:after { content:""; position:absolute; width:68mm; height:68mm; border-radius:68mm 0 0 0; right:0; bottom:0; background:var(--navy); opacity:.98; }
+    .cover .cover-body { position:absolute; left:20mm; top:29mm; right:20mm; z-index:1; }
+    .cover h1 { margin-top:20mm; font-size:34pt; max-width:150mm; }
+    .cover-meta { margin-top:12mm; display:grid; grid-template-columns:35mm 1fr; gap:2mm 5mm; color:var(--muted); font-size:9pt; }
+    .cover-meta strong { color:var(--navy); }
+    .compact h2 { margin-bottom:5mm; }
+    .compact h3 { margin-top:3mm; }
+    .compact p,.compact li,.compact td,.compact th { font-size:8.8pt; line-height:1.35; }
+    .compact table { margin:2mm 0 3mm; }
+    .compact .flow { margin:3mm 0; }
+  </style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="cover-body">
+    <img class="logo" src="../storefront/assets/branding/labees-wordmark-navy.png" alt="Labees">
+    <div class="eyebrow">Confidential technical handover</div>
+    <h1>Platform Architecture<br>and CTO Operations Guide</h1>
+    <div class="rule"></div>
+    <p class="subtitle">Updated after the storefront CMS, category filtering and demo-vendor release. A practical map of what runs where, where to make changes, how to deploy safely, and how TESS Payments should be integrated.</p>
+    <div class="cover-meta">
+      <strong>Snapshot</strong><span>30 July 2026 · storefront release update</span>
+      <strong>Environment</strong><span>Current pilot / production-facing estate</span>
+      <strong>Repository</strong><span class="mono">github.com/joecmd/labees-main</span>
+      <strong>Branch audited</strong><span class="mono">release/review-2026-07-27</span>
+      <strong>Cloud project</strong><span class="mono">labees-43eaa</span>
+      <strong>Purpose</strong><span>CTO onboarding, operations and engineering decision support</span>
+    </div>
+  </div>
+  <div class="folio"><span>Labees CTO Technical Handover</span><span>1</span></div>
+</section>
+
+<section class="page compact">
+  <div class="eyebrow">Implementation delta · 30 July 2026</div>
+  <h2>Roadmap batch now present in the repository</h2>
+  <div class="callout good"><strong>Verified locally, not deployed by this documentation update.</strong> Dashboard analysis has no new issues, all 26 dashboard tests pass, the release web build succeeds, backend type-check passes and all 153 backend tests pass.</div>
+  <table>
+    <tr><th>Capability</th><th>Implementation</th><th>Primary files</th></tr>
+    <tr><td>Storefront Studio</td><td>Single admin starting point with visual website map and direct access to Media or Products &amp; Brands.</td><td class="mono">dashboard/lib/features/admin/presentation/screens/storefront_studio_screen.dart</td></tr>
+    <tr><td>Admin navigation</td><td>Consolidated storefront entry and corrected Orders wording. Specialist editor routes remain intact.</td><td class="mono">admin_sidebar.dart · app_router.dart</td></tr>
+    <tr><td>Vendor Learning Center</td><td>Bilingual English/Arabic quick-start path, product/order safety checklists and direct task navigation.</td><td class="mono">vendor_learning_center_screen.dart · vendor_sidebar.dart</td></tr>
+    <tr><td>Storefront override determinism</td><td>Saving an active storefront placement retires older active siblings without deleting history. Mobile-home carousel records are excluded.</td><td class="mono">backend/src/banners/banner.service.ts</td></tr>
+  </table>
+  <h3>Operational effect</h3>
+  <div class="flow"><div class="node">Admin opens Storefront Studio</div><div class="arrow">→</div><div class="node">Chooses Media or Products &amp; Brands</div><div class="arrow">→</div><div class="node">Saves one deterministic active storefront override</div></div>
+  <div class="flow"><div class="node">Vendor opens Learning Center</div><div class="arrow">→</div><div class="node">Switches English / العربية</div><div class="arrow">→</div><div class="node">Navigates directly to the required setup task</div></div>
+  <h3>Still external/blocking</h3>
+  <p>TESS merchant credentials/onboarding, isolated staging resources, credential rotation ownership, backup restore authorization, physical Android/iOS verification, store accounts and registrar/DNS cutover remain outside a safe local-code-only change.</p>
+  <div class="folio"><span>Implementation delta</span><span>2</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">01 · Read this first</div>
+  <h2>Executive operating summary</h2>
+  <div class="callout good"><strong>Current result.</strong> Labees has one backend, one customer mobile codebase, one shared admin/vendor portal and one customer storefront. The websites are served through Google Firebase Hosting and Google Cloud Run. MongoDB Atlas is the system of record. Images and PDFs persist in Google Cloud Storage.</div>
+  <div class="grid3">
+    <div class="card soft"><div class="metric">3</div><strong>User surfaces</strong><p>Customer app, customer website, admin/vendor portal.</p></div>
+    <div class="card soft"><div class="metric">1</div><strong>Business API</strong><p>Node.js/TypeScript service on Cloud Run.</p></div>
+    <div class="card soft"><div class="metric">0</div><strong>Live gateways</strong><p>TESS is selected but not integrated yet.</p></div>
+  </div>
+  <h3>What is live now</h3>
+  <table>
+    <tr><th>Surface</th><th>Address</th><th>Runtime</th><th>Owner source</th></tr>
+    <tr><td>Customer storefront</td><td class="mono">https://labees.qa</td><td>Firebase Hosting → Cloud Run</td><td class="mono">storefront/</td></tr>
+    <tr><td>Admin/vendor portal</td><td class="mono">https://portal.labees.qa</td><td>Firebase Hosting</td><td class="mono">dashboard/</td></tr>
+    <tr><td>Customer app</td><td>Android build 1.0.4+5</td><td>Flutter; package <span class="mono">qa.labees</span></td><td class="mono">mobile/</td></tr>
+    <tr><td>Backend API</td><td class="mono">/api/v1/*</td><td>Cloud Run, <span class="mono">me-central1</span></td><td class="mono">backend/</td></tr>
+  </table>
+  <h3>Decisions already made</h3>
+  <ul>
+    <li>Google/Firebase is the hosting platform; do not restore Vercel application hosting.</li>
+    <li>Keep MongoDB Atlas for launch. A Firestore migration is a separate rewrite, not a hosting switch.</li>
+    <li>Use <span class="mono">qa.labees</span> permanently for Android and iOS.</li>
+    <li>Use TESS Payments, in QAR, through server-controlled checkout.</li>
+    <li>Keep showcase products until the first real vendor product is created; then public catalog queries automatically stop returning showcase content.</li>
+  </ul>
+  <div class="callout warn"><strong>Launch blockers.</strong> Real payments, isolated staging, production delivery automation, iOS signing/device verification, account recovery delivery, backup restore drills and final DNS nameserver migration remain open.</div>
+  <div class="folio"><span>Executive summary</span><span>2</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">02 · Architecture</div>
+  <h2>How the platform fits together</h2>
+  <div class="flow">
+    <div class="node">Customer<br>Flutter app</div><div class="arrow">→</div>
+    <div class="node">Labees<br>storefront</div><div class="arrow">→</div>
+    <div class="node">Admin / vendor<br>Flutter portal</div>
+  </div>
+  <div style="text-align:center;color:#47759c;font-size:18pt">↓ HTTPS / JSON ↓</div>
+  <div class="flow">
+    <div class="node navy">Firebase Hosting<br><span class="small" style="color:#dbe3eb">domains, TLS, portal files, rewrites</span></div>
+    <div class="arrow">→</div>
+    <div class="node navy">Cloud Run API<br><span class="small" style="color:#dbe3eb">authentication, validation, business rules</span></div>
+  </div>
+  <div style="text-align:center;color:#47759c;font-size:18pt">↓</div>
+  <div class="grid3">
+    <div class="card"><h3>MongoDB Atlas</h3><p>Users, brands, products, carts, orders, payments, reviews and marketplace records.</p></div>
+    <div class="card"><h3>Cloud Storage</h3><p>Product photos, brand media, banners, videos and PDF size guides.</p></div>
+    <div class="card"><h3>External services</h3><p>Firebase Auth/FCM, Gemini, ShipBee, TESS, OpenStreetMap/Nominatim.</p></div>
+  </div>
+  <h3>Responsibility boundary</h3>
+  <table>
+    <tr><th>Layer</th><th>It may do</th><th>It must never be trusted to do alone</th></tr>
+    <tr><td>App / browser</td><td>Display, local state, collect input, begin actions</td><td>Set final price, role, stock, payment success or order ownership</td></tr>
+    <tr><td>Backend API</td><td>Authenticate, authorize, calculate, validate, persist, call private providers</td><td>Expose provider secrets or accept unsigned payment results</td></tr>
+    <tr><td>Database</td><td>Store durable structured state and audit references</td><td>Store card numbers, CVV, plaintext passwords or binary media</td></tr>
+    <tr><td>Cloud Storage</td><td>Store persistent uploaded files</td><td>Act as the source of product/order truth</td></tr>
+  </table>
+  <div class="callout"><strong>Rule of thumb.</strong> If a change affects money, permissions, stock, order status or vendor ownership, implement and test it in the backend even if the corresponding button is hidden in Flutter.</div>
+  <div class="folio"><span>System architecture</span><span>3</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">03 · Live estate</div>
+  <h2>Hosting, domains and runtime inventory</h2>
+  <table>
+    <tr><th>Component</th><th>Verified live detail</th></tr>
+    <tr><td>Google project</td><td><span class="mono">labees-43eaa</span> · project number <span class="mono">122730624227</span></td></tr>
+    <tr><td>Portal site</td><td>Firebase site <span class="mono">labees-43eaa</span>; fallback <span class="mono">labees-43eaa.web.app</span></td></tr>
+    <tr><td>Storefront site</td><td>Firebase site <span class="mono">labees-storefront-43eaa</span>; all paths rewrite to the storefront Cloud Run service</td></tr>
+    <tr><td>API service</td><td><span class="mono">labees-api</span>, revision <span class="mono">labees-api-00021-lsp</span>, 1 CPU / 512 MiB, concurrency 20, maximum 1 instance</td></tr>
+    <tr><td>Storefront service</td><td><span class="mono">labees-storefront</span>, revision <span class="mono">labees-storefront-00006-wk2</span>, 1 CPU / 256 MiB, concurrency 40, maximum 20 instances</td></tr>
+    <tr><td>Uploads</td><td>Bucket <span class="mono">labees-43eaa-uploads</span>, mounted at <span class="mono">/app/uploads</span>; API has <span class="mono">FILE_STORAGE_BUCKET</span> set</td></tr>
+    <tr><td>Seed safety</td><td><span class="mono">RUN_SEEDERS=false</span>; production does not automatically recreate demo accounts/data</td></tr>
+  </table>
+  <h3>The Vercel distinction</h3>
+  <div class="callout warn"><strong>Application hosting is not on Vercel.</strong> As verified on 30 July, <span class="mono">labees.qa</span> resolves to Google’s Firebase Hosting IP and <span class="mono">portal.labees.qa</span> points to the Firebase site. However, the authoritative nameservers remain <span class="mono">ns1.vercel-dns.com</span> and <span class="mono">ns2.vercel-dns.com</span>. Vercel is therefore still the DNS operator, not the application host.</div>
+  <h3>Finish removing the Vercel dependency</h3>
+  <ol>
+    <li>Confirm Firebase custom-domain certificates are active for root, <span class="mono">www</span> and <span class="mono">portal</span>.</li>
+    <li>Confirm Google Cloud DNS zone <span class="mono">labees-qa</span> contains the complete web and Zoho mail records in <span class="mono">infra/dns/labees-qa.yaml</span>.</li>
+    <li>At Q HOST TECHNOLOGIES, replace both Vercel nameservers with all four nameservers returned by <span class="mono">gcloud dns managed-zones describe labees-qa --format="value(nameServers)"</span>.</li>
+    <li>Verify NS, A/CNAME, MX, SPF/DKIM and website TLS globally. Keep the old DNS account until propagation and mail delivery are confirmed.</li>
+  </ol>
+  <h3>Current configuration risks</h3>
+  <ul>
+    <li>API is production-facing but its <span class="mono">NODE_ENV</span> is still <span class="mono">staging</span>.</li>
+    <li>API maximum scale is one instance; acceptable for pilot, not a high-traffic plan.</li>
+    <li><span class="mono">JWT_REFRESH_SECRET</span> currently references the same secret as <span class="mono">JWT_SECRET</span>; separate them.</li>
+    <li>Storefront launch password is temporary access control, not customer identity or permanent production security.</li>
+  </ul>
+  <div class="folio"><span>Hosting and domains</span><span>4</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">04 · Repository</div>
+  <h2>Where the code and operations files live</h2>
+  <div class="filetree">Labees main/
+├─ backend/                 Node.js + TypeScript + Express business API
+│  ├─ src/entities/        Mongo/Mongoose schemas
+│  ├─ src/&lt;feature&gt;/       controllers, routes, services, validation, tests
+│  ├─ src/index.ts         startup; production seeder guard
+│  └─ Dockerfile           Cloud Run container build
+├─ mobile/                  Flutter customer app (Android + iOS source)
+│  ├─ lib/features/        screens, cubits, repositories and API models
+│  ├─ android/             qa.labees build, signing and Firebase config
+│  └─ ios/                 matching bundle ID, entitlements and plist
+├─ dashboard/               shared Flutter Web admin/vendor portal
+│  └─ lib/features/        role-driven management screens
+├─ storefront/              customer website and Cloud Run wrapper
+│  ├─ assets/labees-api.js live API/CMS mapping
+│  ├─ firebase-public/     deployment copy prepared by build script
+│  └─ server.mjs           launch-password gate and static serving
+├─ scripts/                 storefront validation and hosting smoke tests
+├─ docs/HOSTING.md          deployment, DNS and rollback runbook
+├─ infra/dns/               versioned Google Cloud DNS zone
+├─ .github/workflows/       validation and manual hosting deployment
+├─ firebase.json            two hosting targets and API rewrites
+└─ .firebaserc              target-to-site mapping</div>
+  <h3>Branch and deployment discipline</h3>
+  <div class="grid2">
+    <div class="card"><h3>Git facts</h3><p>Remote: <span class="mono">joecmd/labees-main</span><br>Audited branch: <span class="mono">release/review-2026-07-27</span><br>Audited commit: <span class="mono">1395f4d</span></p><p class="small">The working tree contains reviewed and uncommitted launch work. Do not discard it with reset/checkout commands.</p></div>
+    <div class="card"><h3>Safe change pattern</h3><ol><li>Create a focused branch.</li><li>Record current dirty files.</li><li>Edit only in-scope paths.</li><li>Run feature tests plus full suite.</li><li>Review the diff.</li><li>Deploy the named target only.</li><li>Smoke test and record the revision.</li></ol></div>
+  </div>
+  <div class="callout danger"><strong>Never commit:</strong> keystores, <span class="mono">key.properties</span>, Mongo URLs, JWT keys, service-account JSON, TESS merchant passwords, raw customer exports or production access tokens.</div>
+  <div class="folio"><span>Repository map</span><span>5</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">05 · Change locator</div>
+  <h2>When something needs changing, start here</h2>
+  <table>
+    <tr><th>Problem or request</th><th>First files / system to inspect</th><th>Verify</th></tr>
+    <tr><td>Storefront image, video or homepage copy</td><td><span class="mono">dashboard/.../banners_management_screen.dart</span><br><span class="mono">backend/src/banners/</span><br><span class="mono">storefront/assets/labees-api.js</span></td><td>Admin preview, desktop/mobile storefront, default fallback</td></tr>
+    <tr><td>Product visibility or showcase switch</td><td><span class="mono">backend/src/products/product.service.ts</span><br><span class="mono">backend/src/entities/product.entity.ts</span></td><td>App + web catalog, vendor ownership, first real product transition</td></tr>
+    <tr><td>Brand/vendor ownership</td><td><span class="mono">backend/src/brands/</span><br><span class="mono">backend/src/entities/brand.entity.ts</span></td><td>Vendor can see only own data; admin can manage all</td></tr>
+    <tr><td>Portal page or role menu</td><td><span class="mono">dashboard/lib/features/</span> and router/role guards</td><td>Admin and brand-owner sessions separately</td></tr>
+    <tr><td>Mobile screen/navigation</td><td><span class="mono">mobile/lib/features/</span> and AutoRoute definitions</td><td>Android emulator + widget/unit tests; then iPhone before iOS release</td></tr>
+    <tr><td>API behavior or permissions</td><td><span class="mono">backend/src/&lt;feature&gt;/</span>, middleware and Zod schemas</td><td>Happy path, invalid input, wrong owner/role, retry/idempotency</td></tr>
+    <tr><td>Images/PDF upload fails</td><td><span class="mono">backend/src/file/</span>, Cloud Storage bucket, Cloud Run mount/IAM</td><td>Upload, persistence after revision, public URL, type/size validation</td></tr>
+    <tr><td>Domain/website down</td><td>Firebase status/release, Cloud Run revision/logs, DNS, <span class="mono">firebase.json</span></td><td>Custom and Firebase fallback URLs</td></tr>
+    <tr><td>Payment bug</td><td>Future <span class="mono">backend/src/payments/tess*</span>, order/payment records, Secret Manager, TESS dashboard</td><td>Provider status server-side; never infer paid from browser return</td></tr>
+    <tr><td>Push notifications</td><td>FCM service account, backend notification service, mobile token registration, APNs for iOS</td><td>Foreground/background/terminated app on physical devices</td></tr>
+  </table>
+  <h3>Storefront editor language</h3>
+  <p>The admin portal now separates the two kinds of homepage control clearly. <strong>Banners</strong> (headed <strong>Storefront &amp; App Media</strong>) controls images, videos, text and click destinations. <strong>Homepage Content</strong> (headed <strong>Homepage Products &amp; Brands</strong>) controls the exact products and brands in curated rows. Media placements are grouped into Hero &amp; sale, Brand story, Latest Drops, Shop This Look, Shop by Collection, Campaigns, Dress Edit &amp; Lookbook, and Reviews &amp; Stories. Each media slot shows the exact current preview and either <strong>Using website default</strong> or <strong>Customized</strong>.</p>
+  <div class="callout"><strong>CMS principle.</strong> The backend record is an override. If no active record exists, the approved built-in storefront image/text remains. Deleting or disabling an override should therefore return safely to the default rather than produce a blank section.</div>
+  <div class="folio"><span>Engineering change locator</span><span>6</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">06 · Identity and data</div>
+  <h2>Authentication, roles and storage</h2>
+  <h3>Identity flows</h3>
+  <div class="flow"><div class="node">Email + password</div><div class="arrow">→</div><div class="node">Backend bcrypt check</div><div class="arrow">→</div><div class="node">Labees JWT</div></div>
+  <div class="flow"><div class="node">Phone OTP / Google</div><div class="arrow">→</div><div class="node">Firebase identity token</div><div class="arrow">→</div><div class="node">Backend verifies identity → Labees JWT</div></div>
+  <p>The Labees backend remains the authorization authority. Firebase proves a phone/Google identity; it does not decide that the person is an admin or owns a brand. Every protected API route must validate the Labees JWT and current database role/ownership.</p>
+  <table>
+    <tr><th>Role</th><th>Purpose</th><th>Boundary</th></tr>
+    <tr><td class="mono">customer</td><td>Browse, cart, addresses, checkout, orders, reviews</td><td>Own customer records only</td></tr>
+    <tr><td class="mono">brand_owner</td><td>Own store, catalog, orders, coupons and staff</td><td>Owned brand records only</td></tr>
+    <tr><td class="mono">brand_member</td><td>Delegated brand operations</td><td>Membership and granted permissions</td></tr>
+    <tr><td class="mono">admin / super_admin</td><td>Marketplace-wide operations</td><td>Audited privileged endpoints</td></tr>
+    <tr><td class="mono">driver</td><td>Delivery workflow where enabled</td><td>Assigned delivery records</td></tr>
+  </table>
+  <div class="grid2">
+    <div class="card"><h3>MongoDB Atlas</h3><span class="tag">users</span><span class="tag">brands</span><span class="tag">products</span><span class="tag">carts</span><span class="tag">orders</span><span class="tag">payments</span><span class="tag">reviews</span><span class="tag">notifications</span><p>Structured marketplace records, relationships and status history.</p></div>
+    <div class="card"><h3>Cloud Storage</h3><span class="tag">photos</span><span class="tag">logos</span><span class="tag">banners</span><span class="tag">videos</span><span class="tag">PDFs</span><p>Binary media. Database records store URLs and ownership metadata.</p></div>
+  </div>
+  <h3>Secret Manager inventory</h3>
+  <p><span class="mono">labees-db-url</span>, <span class="mono">labees-jwt-secret</span>, <span class="mono">labees-admin-password</span>, <span class="mono">labees-gemini-api-key</span>, <span class="mono">labees-google-web-client-id</span>, <span class="mono">labees-fcm-service-account</span> and <span class="mono">labees-storefront-password</span>. Add separate TESS sandbox/production secrets; never put private merchant material into Flutter or JavaScript.</p>
+  <div class="callout warn"><strong>Credential reality.</strong> Password hashes in MongoDB cannot be decoded. Unknown vendor/customer passwords must be reset through a controlled flow. Do not copy hashes into handover documents.</div>
+  <div class="folio"><span>Authentication and storage</span><span>7</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">07 · Catalog and CMS</div>
+  <h2>Storefront control and showcase transition</h2>
+  <div class="grid2">
+    <div class="card navy"><h3>Admin control plane</h3><p>Portal editors create media/copy overrides and select the exact placement. Backend validation stores the record and uploaded file URL. The storefront API adapter maps each placement into the correct live section.</p></div>
+    <div class="card"><h3>Customer experience</h3><p>Storefront loads active overrides. When none exists, it renders the approved built-in design. The same product/brand data source feeds the website and customer app.</p></div>
+  </div>
+  <h3>Homepage override path</h3>
+  <div class="flow"><div class="node">Admin selects section</div><div class="arrow">→</div><div class="node">Preview + upload + copy</div><div class="arrow">→</div><div class="node">Banner API record</div><div class="arrow">→</div><div class="node">Storefront placement</div></div>
+  <h3>Showcase catalog rule</h3>
+  <div class="flow"><div class="node">Launch state<br><strong>38 showcase products</strong></div><div class="arrow">→</div><div class="node">Fareed or future vendor creates first genuine product</div><div class="arrow">→</div><div class="node">Public queries return genuine products; showcase disappears</div></div>
+  <ul>
+    <li>Showcase products and media remain in the database for launch presentation.</li>
+    <li>They are marked <span class="mono">isShowcase=true</span>; normal vendor creation defaults to false.</li>
+    <li>Public product, brand and home-section services apply the transition consistently.</li>
+    <li>Admin visibility should remain available so archived showcase content can be reviewed or removed deliberately.</li>
+  </ul>
+  <h3>CMS acceptance test for every placement</h3>
+  <ol>
+    <li>Open the admin sidebar and choose <strong>Banners</strong> for images/video/text, or <strong>Homepage Content</strong> for curated products and brands.</li>
+    <li>Expand the correct friendly section and click <strong>Edit</strong>.</li>
+    <li>Confirm the exact current website preview and placement description; upload a test image/video and copy.</li>
+    <li>Save, hard-refresh <span class="mono">labees.qa</span>, inspect desktop and narrow mobile widths.</li>
+    <li>Confirm links/targets, crop, text contrast and loading behavior.</li>
+    <li>Disable/delete the override; confirm the website returns to its default with no empty gap.</li>
+  </ol>
+  <div class="callout good"><strong>Current storefront behavior.</strong> Women, Men and Kids collection panels are clickable; category pages use backend category slugs; empty categories such as Socks show a coming-soon state instead of unrelated products; dynamic brand pages open safely; and Shop This Look separates its left media from the two right-side product slots.</div>
+  <div class="callout danger"><strong>Do not make CMS fields generic.</strong> Supporting-image-only placements must not show fake headline or button fields. The placement capabilities in the portal must stay aligned with the exact fields read by <span class="mono">storefront/assets/labees-api.js</span>.</div>
+  <div class="folio"><span>Storefront CMS and showcase mode</span><span>8</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">08 · Commerce flow</div>
+  <h2>Cart, order, vendor and delivery lifecycle</h2>
+  <h3>Checkout calculation</h3>
+  <ol>
+    <li>Backend loads the authenticated customer cart and selects one vendor’s items.</li>
+    <li>It verifies product existence, active status, ownership, stock, size/color/variant and current price.</li>
+    <li>It validates coupon conditions and recalculates subtotal, discount, shipping and total in QAR.</li>
+    <li>It snapshots product details and commission so later catalog edits cannot rewrite the historical order.</li>
+    <li>After successful payment authorization/capture policy, it creates or confirms the order, updates stock and clears only ordered cart items.</li>
+  </ol>
+  <div class="callout warn"><strong>Payment integration will change step 5.</strong> Do not decrement stock irreversibly or mark an order paid merely because the browser reached a success URL. The backend must verify TESS status and process the event idempotently.</div>
+  <h3>Order state map</h3>
+  <div class="flow"><div class="node">Pending</div><div class="arrow">→</div><div class="node">Accepted / Preparing</div><div class="arrow">→</div><div class="node">Ready for delivery</div><div class="arrow">→</div><div class="node">Out for delivery</div><div class="arrow">→</div><div class="node">Delivered</div></div>
+  <p>Decline and cancellation branches must preserve a reason and restore/release stock where appropriate. A vendor must never mark a shipment delivered directly; provider/system confirmation owns the final delivery transition.</p>
+  <h3>ShipBee current state</h3>
+  <table>
+    <tr><th>Step</th><th>Behavior</th></tr>
+    <tr><td>Vendor ready</td><td>Backend loads pickup and customer coordinates, then builds sender/receiver/item data.</td></tr>
+    <tr><td>Booking</td><td>Order becomes out-for-delivery only after successful booking.</td></tr>
+    <tr><td>Status</td><td>A monitor checks delivery status and completes the order from provider state.</td></tr>
+    <tr><td>Current environment</td><td><span class="mono">SHIPBEE_MODE=mock</span>; public testers cannot dispatch a real driver.</td></tr>
+  </table>
+  <h3>Production improvement</h3>
+  <p>Move delivery polling out of an in-process timer and into Cloud Scheduler/Tasks or provider webhooks. Cloud Run can scale to zero, restart or run multiple instances; an internal timer is not a durable scheduler.</p>
+  <div class="folio"><span>Checkout, order and delivery</span><span>9</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">09 · Payments</div>
+  <h2>TESS Payments: selected, not yet integrated</h2>
+  <div class="callout good"><strong>Architecture choice.</strong> Begin with TESS hosted checkout / hosted payment fields rather than collecting raw card data in Labees. This keeps sensitive card data on the TESS platform and substantially reduces Labees PCI exposure. Final PCI obligations must still be confirmed with TESS/acquirer and a qualified assessor.</div>
+  <h3>Verified from the official TESS documentation</h3>
+  <table>
+    <tr><th>Capability</th><th>Official behavior relevant to Labees</th></tr>
+    <tr><td>Checkout session</td><td>Server sends JSON to <span class="mono">POST {{CHECKOUT_HOST}}/api/v1/session</span> and receives a checkout return URL/session response.</td></tr>
+    <tr><td>Merchant authentication</td><td>Requests include <span class="mono">merchant_key</span> and a documented hash derived from request fields and the merchant password. Private values belong on the backend only.</td></tr>
+    <tr><td>Currency</td><td>Official examples use <span class="mono">QAR</span>; Labees must confirm QAR enablement on its merchant account.</td></tr>
+    <tr><td>Customer return</td><td>TESS redirects to configured <span class="mono">success_url</span>, <span class="mono">cancel_url</span> and optional error/expiry URLs.</td></tr>
+    <tr><td>Callback</td><td>TESS sends HTTP POST notifications for sale/3DS/capture/refund/void and other operation types. Callback includes a signature/hash that must be validated.</td></tr>
+    <tr><td>Status verification</td><td>Transaction status can be queried by payment ID or order ID with a signed server request.</td></tr>
+    <tr><td>After-payment operations</td><td>Official APIs document refund and void requests with distinct signature formulas.</td></tr>
+    <tr><td>Card-data scope</td><td>TESS states Hosted Payment Fields process/store sensitive payment data on its platform and do not require merchant PCI DSS Level 1 certification; hosted checkout retains the HPP security model.</td></tr>
+  </table>
+  <h3>Must be confirmed during onboarding</h3>
+  <p><span class="tag">sandbox host</span><span class="tag">production host</span><span class="tag">merchant key/password</span><span class="tag">QAR/card methods</span><span class="tag">Apple Pay</span><span class="tag">Google Pay</span><span class="tag">settlement schedule</span><span class="tag">fees</span><span class="tag">refund limits</span><span class="tag">callback allowlisting</span><span class="tag">PCI SAQ</span><span class="tag">support/escalation</span></p>
+  <div class="callout danger"><strong>Do not copy the documentation examples blindly.</strong> TESS documents exact field-order signature formulas, including legacy SHA1/MD5 construction. Implement each operation from the current merchant-specific documentation/test vectors, compare hashes byte-for-byte, and never log the merchant password or full signature input.</div>
+  <p class="small">Official sources reviewed: https://www.tesspayments.com/developers-documentation/ · https://docs.tesspayments.com/ · Hosted Payment Fields and Checkout sections, accessed 30 July 2026.</p>
+  <div class="folio"><span>TESS verified capabilities</span><span>10</span></div>
+</section>
+
+<section class="page compact">
+  <div class="eyebrow">10 · Payments</div>
+  <h2>Target TESS payment architecture</h2>
+  <div class="flow"><div class="node">App / storefront<br>Start checkout</div><div class="arrow">→</div><div class="node navy">Labees backend<br>Reprice cart + create payment attempt</div><div class="arrow">→</div><div class="node">TESS<br>Create session</div></div>
+  <div class="flow"><div class="node">TESS hosted UI<br>Customer pays</div><div class="arrow">→</div><div class="node navy">Signed callback<br>Verify + deduplicate</div><div class="arrow">→</div><div class="node">Status query<br>when uncertain</div></div>
+  <div class="flow"><div class="node">Atomic order/payment update</div><div class="arrow">→</div><div class="node">Customer sees backend truth</div><div class="arrow">→</div><div class="node">Vendor receives order</div></div>
+  <h3>Recommended backend endpoints</h3>
+  <table>
+    <tr><th>Labees endpoint</th><th>Purpose</th></tr>
+    <tr><td class="mono">POST /api/v1/payments/tess/session</td><td>Authenticated customer request; backend recalculates total, creates attempt and returns a safe hosted checkout URL/token.</td></tr>
+    <tr><td class="mono">POST /api/v1/payments/tess/callback</td><td>Public provider endpoint; validate TESS signature, correlate merchant order/payment IDs, store receipt, process once.</td></tr>
+    <tr><td class="mono">GET /api/v1/payments/:attemptId/status</td><td>Customer polling after return; returns Labees database state, optionally reconciled server-to-server.</td></tr>
+    <tr><td class="mono">POST /api/v1/admin/payments/:id/refund</td><td>Privileged, audited refund request; supports amount/reason and tracks provider result.</td></tr>
+    <tr><td class="mono">POST /api/v1/admin/payments/:id/void</td><td>Privileged void before settlement where provider state allows.</td></tr>
+  </table>
+  <h3>Payment attempt record</h3>
+  <p>Store: Labees attempt ID, customer, vendor/order draft references, immutable amount/currency, TESS payment ID, merchant order number, status, operation, timestamps, safe provider response metadata, callback-event fingerprints, refund/void totals and failure reason. Never store PAN, CVV, raw card data, merchant password or reusable provider secrets.</p>
+  <h3>State model</h3>
+  <div class="flow"><div class="node">created</div><div class="arrow">→</div><div class="node">pending_customer</div><div class="arrow">→</div><div class="node">processing</div><div class="arrow">→</div><div class="node">paid / failed / cancelled / expired</div></div>
+  <p>Additional controlled states: <span class="mono">voided</span>, <span class="mono">partially_refunded</span>, <span class="mono">refunded</span>, <span class="mono">disputed</span>. Transitions must be monotonic and idempotent; a late duplicate callback may add audit evidence but must not create a second order or refund.</p>
+  <div class="callout"><strong>Return URL is presentation, callback/status is truth.</strong> The success page says “confirming payment” until the backend reports a verified paid state.</div>
+  <div class="folio"><span>TESS target flow</span><span>11</span></div>
+</section>
+
+<section class="page compact">
+  <div class="eyebrow">11 · Payments</div>
+  <h2>TESS implementation and test plan</h2>
+  <div class="grid2">
+    <div class="card"><h3>Phase A · Contract</h3><ul class="checklist"><li>Complete TESS merchant onboarding</li><li>Obtain sandbox and production hosts/credentials</li><li>Confirm QAR and enabled methods</li><li>Obtain callback IP/signature guidance</li><li>Confirm PCI/SAQ responsibility</li></ul></div>
+    <div class="card"><h3>Phase B · Backend</h3><ul class="checklist"><li>Add typed TESS client and timeouts</li><li>Add Secret Manager keys per environment</li><li>Create payment attempt/state machine</li><li>Implement signature helpers with test vectors</li><li>Add callback deduplication and reconciliation</li></ul></div>
+    <div class="card"><h3>Phase C · Clients</h3><ul class="checklist"><li>Open approved hosted checkout safely</li><li>Handle cancel/error/expiry routes</li><li>Poll backend, not TESS private API</li><li>Show pending and retry states</li><li>Prevent repeated pay-button sessions</li></ul></div>
+    <div class="card"><h3>Phase D · Operations</h3><ul class="checklist"><li>Admin transaction search</li><li>Audited refund/void controls</li><li>Alerts for callback failures/mismatches</li><li>Daily provider reconciliation</li><li>Finance settlement export/runbook</li></ul></div>
+  </div>
+  <h3>Mandatory scenarios before production</h3>
+  <table>
+    <tr><th>Area</th><th>Cases</th></tr>
+    <tr><td>Payment</td><td>success, decline, cancel, expired session, 3DS success/failure, network loss, user closes app/browser</td></tr>
+    <tr><td>Callbacks</td><td>valid, invalid signature, duplicate, delayed, out-of-order, unknown payment, amount/currency mismatch, callback timeout/retry</td></tr>
+    <tr><td>Concurrency</td><td>double tap, two sessions for one cart, stock changed during payment, two buyers for final unit</td></tr>
+    <tr><td>Recovery</td><td>callback missed but status says paid; callback says paid but order transaction fails; reconciliation repairs safely</td></tr>
+    <tr><td>After payment</td><td>full/partial refund, duplicate refund, over-refund, void allowed/denied, provider failure and retry</td></tr>
+    <tr><td>Security</td><td>tampered amount/order ID, cross-customer access, replay, secret leakage scan, logs contain no card/secret data</td></tr>
+  </table>
+  <div class="callout warn"><strong>Environment separation.</strong> Sandbox must use a separate Google project/service, Mongo database, Secret Manager versions, callback URL and TESS merchant credentials. A preview frontend that points to production is not staging.</div>
+  <h3>Go-live gate</h3>
+  <p>Finance signs off settlement/refund behavior; engineering signs off reconciliation and load/failure tests; security signs off secret/log/PCI scope; product signs off customer states; operations owns TESS support contacts and incident procedure.</p>
+  <div class="folio"><span>TESS delivery plan</span><span>12</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">12 · Delivery</div>
+  <h2>Build, deploy and rollback runbook</h2>
+  <h3>Portal: validate, build, deploy only its target</h3>
+  <div class="filetree">Set-Location dashboard
+&amp; 'C:\Users\ysoli\dev-tools\flutter\bin\flutter.bat' test
+&amp; 'C:\Users\ysoli\dev-tools\flutter\bin\flutter.bat' analyze `
+  --no-fatal-warnings --no-fatal-infos
+&amp; 'C:\Users\ysoli\dev-tools\flutter\bin\flutter.bat' build web `
+  --release `
+  --dart-define=API_HOST=https://labees-api-ckrrjnwmfq-ww.a.run.app
+Set-Location ..
+firebase deploy --only hosting:portal --project labees-43eaa</div>
+  <h3>Storefront: validate, then deploy its named target/service workflow</h3>
+  <div class="filetree">node scripts/validate-storefront.mjs
+node --check storefront/assets/labees-api.js
+node --check storefront/server.mjs
+firebase deploy --only hosting:storefront --project labees-43eaa</div>
+  <p>The storefront Firebase target rewrites to Cloud Run. If storefront source or <span class="mono">server.mjs</span> changed, build/deploy the Cloud Run revision first using the reviewed workflow, then publish the pinned Hosting rewrite. Follow <span class="mono">docs/HOSTING.md</span>.</p>
+  <h3>Backend deploy safety</h3>
+  <ol>
+    <li>Run <span class="mono">pnpm test</span>, <span class="mono">pnpm run type-check</span> and relevant contract/smoke tests.</li>
+    <li>Confirm environment variables and Secret Manager references; never pass secret values on a command line recorded in history.</li>
+    <li>Deploy a named Cloud Run revision, inspect startup/health/logs, then verify API through Firebase and direct service URL.</li>
+    <li>Confirm <span class="mono">RUN_SEEDERS=false</span> and persistent upload bucket before sending traffic.</li>
+  </ol>
+  <h3>Rollback</h3>
+  <ul>
+    <li><strong>Portal:</strong> restore a known Firebase Hosting release from release history.</li>
+    <li><strong>Storefront:</strong> route Cloud Run traffic to a known revision and restore the matching pinned Hosting release.</li>
+    <li><strong>API:</strong> route traffic to the previous healthy revision; do not roll database schema/data backward without an explicit migration rollback.</li>
+    <li><strong>Domain:</strong> test the Firebase fallback URL to separate DNS/TLS failure from application failure.</li>
+  </ul>
+  <div class="callout danger"><strong>Never run an unscoped hosting deploy.</strong> Always specify <span class="mono">hosting:portal</span> or <span class="mono">hosting:storefront</span>; otherwise both public sites may change.</div>
+  <div class="folio"><span>Deployment and rollback</span><span>13</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">13 · Reliability</div>
+  <h2>Monitoring, security, backups and recovery</h2>
+  <div class="grid2">
+    <div class="card"><h3>Monitor</h3><ul><li>Cloud Run 5xx, latency, starts and instance saturation</li><li>Mongo connection/query failures and storage utilization</li><li>Upload failures and bucket permissions</li><li>Authentication failure spikes</li><li>TESS callback age, mismatch and reconciliation backlog</li><li>ShipBee booking/status errors</li></ul></div>
+    <div class="card"><h3>Alert owners</h3><ul><li>Engineering: application/runtime</li><li>CTO/SRE: cloud, secrets, security incidents</li><li>Operations: vendor/order/delivery exceptions</li><li>Finance: payments, refunds and settlements</li><li>Support: customer-visible failures</li></ul></div>
+  </div>
+  <h3>Minimum security backlog</h3>
+  <ol>
+    <li>Create true staging isolation and least-privilege service accounts.</li>
+    <li>Separate JWT access and refresh secrets; define rotation/revocation.</li>
+    <li>Restrict MongoDB Atlas network access; replace broad temporary allowlists with controlled egress/private connectivity.</li>
+    <li>Add privileged-action audit logs for role changes, vendors, refunds, content and account deletion.</li>
+    <li>Set file MIME/size validation, malware strategy and safe content-disposition.</li>
+    <li>Publish privacy, retention, consent and account-deletion policies before broad launch.</li>
+  </ol>
+  <h3>Backup and restore</h3>
+  <table>
+    <tr><th>Asset</th><th>Required practice</th></tr>
+    <tr><td>MongoDB</td><td>Automated Atlas backups/PITR appropriate to tier; documented restore to isolated database; quarterly restore test.</td></tr>
+    <tr><td>Cloud Storage</td><td>Object versioning/retention decision, lifecycle rules and documented accidental-delete recovery.</td></tr>
+    <tr><td>Secrets</td><td>Versioned Secret Manager values, owner/rotation schedule, emergency revoke process; no secret-value export in handover.</td></tr>
+    <tr><td>Source/deploy</td><td>Protected GitHub production environment, reviewed tags/releases, recorded Cloud Run revisions and Firebase release history.</td></tr>
+    <tr><td>DNS/mail</td><td>Version-controlled zone, registrar recovery access and tested Zoho records after nameserver changes.</td></tr>
+  </table>
+  <div class="callout"><strong>Recovery objective must be a business decision.</strong> Define acceptable data loss (RPO) and downtime (RTO), then choose backup frequency, Cloud Run capacity and on-call response accordingly.</div>
+  <div class="folio"><span>Reliability and security</span><span>14</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">14 · Mobile release</div>
+  <h2>Android status and iOS parity</h2>
+  <table>
+    <tr><th>Item</th><th>Android</th><th>iOS</th></tr>
+    <tr><td>Application identity</td><td><span class="mono">qa.labees</span></td><td><span class="mono">qa.labees</span></td></tr>
+    <tr><td>Version</td><td colspan="2"><span class="mono">1.0.4+5</span> from Flutter pubspec</td></tr>
+    <tr><td>Firebase config</td><td>Production flavor config present</td><td><span class="mono">GoogleService-Info.plist</span> present for <span class="mono">qa.labees</span></td></tr>
+    <tr><td>Branding assets</td><td colspan="2">Matching wordmarks, standalone icons, launch assets and generated app icons are present</td></tr>
+    <tr><td>Signing</td><td>Release signing configured; AAB previously generated</td><td>Requires Apple Developer team, certificates/profiles and macOS/Xcode archive</td></tr>
+    <tr><td>Physical verification</td><td>Still required before broad production</td><td>Not yet performed; mandatory before App Store submission</td></tr>
+  </table>
+  <h3>What “same iOS version” does and does not mean</h3>
+  <p>The Flutter feature code is shared and the iOS bundle/config files now match the production identity. That gives source parity, but it cannot prove runtime parity. iOS-specific permissions, Apple sign-in expectations, APNs, camera/gallery, deep links, secure storage, browser return from TESS, keyboard/safe areas and release signing must be tested on a real iPhone/TestFlight build.</p>
+  <h3>Release gates</h3>
+  <div class="grid2">
+    <div class="card"><h3>Google Play</h3><ul class="checklist"><li>Play developer account verified</li><li>App listing and privacy/data safety complete</li><li>Play App Signing enabled</li><li>Upload signed production AAB</li><li>Internal test, closed test if required</li><li>Payment/privacy behavior production-ready</li></ul></div>
+    <div class="card"><h3>Apple</h3><ul class="checklist"><li>Apple Developer organization/account</li><li>Register <span class="mono">qa.labees</span></li><li>APNs and capabilities configured</li><li>Archive on current Xcode/macOS</li><li>TestFlight device matrix</li><li>App privacy and review notes complete</li></ul></div>
+  </div>
+  <h3>Core device matrix</h3>
+  <p>Small/large Android, current and one older supported OS; small/large iPhone; Arabic/English; light/dark if supported; slow network/offline; fresh install/upgrade; notification permission accepted/denied; logged out/customer; payment return after app termination.</p>
+  <div class="callout warn"><strong>Do not postpone payment integration by assuming infinite updates are risk-free.</strong> Stores allow updates, but every release can trigger review, rollout delay and migration risk. Internal testing is appropriate now; broad production should wait for checkout, policy and recovery paths.</div>
+  <div class="folio"><span>Android and iOS release</span><span>15</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">15 · Operations</div>
+  <h2>Incident playbooks and priority roadmap</h2>
+  <h3>Website or portal is down</h3>
+  <ol><li>Check custom and Firebase fallback URLs.</li><li>If fallback works, inspect DNS/certificate; if both fail, inspect Firebase release and Cloud Run health.</li><li>Check latest Cloud Run revision logs, startup probe, secrets and Mongo connectivity.</li><li>Rollback traffic/release to known good state; preserve logs and timestamp the incident.</li></ol>
+  <h3>Payment says paid but order is missing</h3>
+  <ol><li>Do not ask the customer to pay again.</li><li>Find attempt by Labees ID, TESS payment ID/order number and customer.</li><li>Verify provider status server-to-server and validate callback history/signature.</li><li>Run idempotent reconciliation to create/confirm exactly one order or initiate a controlled refund.</li><li>Record audit trail and root cause.</li></ol>
+  <h3>Wrong storefront content</h3>
+  <ol><li>Identify the friendly CMS placement and active override.</li><li>Disable/delete the override to restore the built-in default.</li><li>Verify media URL, active flag, duplicate placement records and storefront cache.</li><li>Correct through portal; avoid direct production database edits unless emergency procedure requires it.</li></ol>
+  <h3>First 90 days for the incoming CTO</h3>
+  <table>
+    <tr><th>Window</th><th>Outcomes</th></tr>
+    <tr><td>Days 1–14</td><td>Access inventory; rotate shared credentials; protect GitHub environments; confirm backups; finish Cloud DNS cutover; establish monitoring/on-call; freeze undocumented production edits.</td></tr>
+    <tr><td>Days 15–45</td><td>Create isolated staging; integrate TESS sandbox; implement payment state/reconciliation/refunds; replace mock recovery delivery; harden Atlas networking; exercise restore.</td></tr>
+    <tr><td>Days 46–90</td><td>TESS production certification; delivery scheduler/webhooks; iOS TestFlight/physical QA; Play testing track; capacity/load testing; privacy/data-retention launch review.</td></tr>
+  </table>
+  <div class="callout good"><strong>Current verified quality baseline.</strong> Before this handover update: backend 151/151 tests, dashboard 26/26, mobile 95/95; mobile analysis clean; dashboard analysis contains only existing generated/deprecated notices. Re-run in CI because local results are a snapshot, not a permanent guarantee.</div>
+  <div class="folio"><span>Incident response and roadmap</span><span>16</span></div>
+</section>
+
+<section class="page compact">
+  <div class="eyebrow">16 · Handover control</div>
+  <h2>Accounts, access and source-of-truth index</h2>
+  <h3>Application accounts retained on 30 July</h3>
+  <table>
+    <tr><th>Role</th><th>Login identifier</th><th>Authentication note</th></tr>
+    <tr><td>Admin</td><td class="mono">admin@labees.com</td><td>Email/password; current login verified. Rotate the shared pilot password and store the operational credential in an approved password manager.</td></tr>
+    <tr><td>Vendor / brand owner</td><td class="mono">fareedessamaljeldah@gmail.com</td><td>Verified ATHLET974 tutorial account with removable demonstration orders, review and coupon. Keep the password in the approved password manager, not this PDF.</td></tr>
+    <tr><td>Customer tester</td><td class="mono">marketfire@proton.me</td><td>Verified customer testing account. Keep the current testing password in the approved password manager, not this PDF.</td></tr>
+    <tr><td>Phone tester</td><td class="mono">+97455575066</td><td>Firebase phone OTP identity; no recoverable static OTP/password.</td></tr>
+  </table>
+  <div class="callout danger"><strong>This PDF intentionally contains no private passwords, hashes or cloud keys.</strong> Share it with technical leadership without turning it into a credential leak. The owner may keep a separate password-manager record.</div>
+  <h3>Access the CTO must receive</h3>
+  <div class="grid2">
+    <div class="card"><ul class="checklist"><li>GitHub repository and protected environments</li><li>Google Cloud/Firebase project</li><li>MongoDB Atlas organization/project</li><li>Q HOST registrar and Google Cloud DNS</li><li>Zoho mail/DNS administration</li></ul></div>
+    <div class="card"><ul class="checklist"><li>TESS merchant portal and technical contacts</li><li>Google Play Console and Apple Developer</li><li>ShipBee account/support</li><li>Gemini/Google API ownership</li><li>Incident, finance and legal contacts</li></ul></div>
+  </div>
+  <h3>Source-of-truth documents</h3>
+  <table>
+    <tr><th>Topic</th><th>Source</th></tr>
+    <tr><td>Hosting/DNS/deploy/rollback</td><td class="mono">docs/HOSTING.md · firebase.json · .firebaserc · infra/dns/labees-qa.yaml</td></tr>
+    <tr><td>Backend API and behavior</td><td class="mono">backend/src/ · backend tests · generated OpenAPI runtime</td></tr>
+    <tr><td>Portal/mobile UI</td><td class="mono">dashboard/lib/ · mobile/lib/ · their test/ directories</td></tr>
+    <tr><td>Storefront mapping</td><td class="mono">storefront/ · scripts/validate-storefront.mjs</td></tr>
+    <tr><td>TESS payment protocol</td><td class="mono">docs.tesspayments.com</td></tr>
+  </table>
+  <p class="small">Prepared from repository inspection, live read-only Google/Firebase/DNS checks, verified storefront/portal deployments, and official TESS documentation on 30 July 2026. Current validation baseline: backend 151/151 tests, dashboard 26/26 tests, storefront reference validation passed, and dashboard release web build passed. Live configuration changes after this date supersede this snapshot and must be added to the runbook/change log.</p>
+  <div class="folio"><span>Access and sources</span><span>17</span></div>
+</section>
+
+<script>
+  document.querySelectorAll('.page').forEach((page, index) => {
+    const number = page.querySelector('.folio span:last-child');
+    if (number) number.textContent = String(index + 1);
+  });
+  const params = new URLSearchParams(location.search);
+  const requestedPage = Number(params.get('page'));
+  if (requestedPage) {
+    document.querySelectorAll('.page').forEach((page, index) => {
+      if (index + 1 !== requestedPage) page.remove();
+    });
+  }
+  if (params.has('audit')) {
+    const report = [...document.querySelectorAll('.page')]
+      .map((page, index) => `${index + 1}\t${Math.round(page.getBoundingClientRect().height)}px\t${page.scrollHeight}px`)
+      .join('\n');
+    document.body.innerHTML = `<pre id="layout-audit">${report}</pre>`;
+  }
+</script>
+</body>
+</html>

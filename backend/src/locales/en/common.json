@@ -1,0 +1,168 @@
+{
+  "app": {
+    "name": "Your App",
+    "versionLabel": "Version {version}",
+    "environment": "Environment: {env}"
+  },
+  "entities": {
+    "category": "Category",
+    "categories": "Categories",
+    "brand": "Brand",
+    "brands": "Brands",
+    "product": "Product",
+    "products": "Products",
+    "user": "User",
+    "users": "Users",
+    "admin": "Admin",
+    "admins": "Admins"
+  },
+  "actions": {
+    "create": "Create",
+    "update": "Update",
+    "delete": "Delete",
+    "read": "Read",
+    "list": "List",
+    "enable": "Enable",
+    "disable": "Disable",
+    "archive": "Archive",
+    "restore": "Restore",
+    "verify": "Verify",
+    "resend": "Resend",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "approve": "Approve",
+    "reject": "Reject",
+    "upload": "Upload",
+    "download": "Download",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
+  },
+  "status": {
+    "success": "Success",
+    "pending": "Pending",
+    "failed": "Failed",
+    "processing": "Processing",
+    "active": "Active",
+    "inactive": "Inactive",
+    "archived": "Archived",
+    "deleted": "Deleted",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "verified": "Verified",
+    "unverified": "Unverified",
+    "online": "Online",
+    "offline": "Offline"
+  },
+  "messages": {
+    "operationCompleted": "Operation completed successfully",
+    "operationFailed": "Operation failed",
+    "created": "{entity} created successfully",
+    "updated": "{entity} updated successfully",
+    "deleted": "{entity} deleted successfully",
+    "restored": "{entity} restored successfully",
+    "enabled": "{entity} enabled",
+    "disabled": "{entity} disabled",
+    "noChanges": "No changes detected",
+    "notFound": "{entity} not found",
+    "alreadyExists": "{entity} already exists",
+    "forbidden": "You don't have permission to perform this action",
+    "unauthorized": "Unauthorized",
+    "badRequest": "Bad request",
+    "conflict": "Conflict detected",
+    "validationError": "Validation error",
+    "serverError": "Internal server error",
+    "serviceUnavailable": "Service unavailable, please try again later",
+    "tooManyRequests": "Too many requests, try again in {retry, number} seconds",
+    "rateLimited": "You are being rate limited"
+  },
+  "validation": {
+    "required": "{field} is required",
+    "string": "{field} must be a string",
+    "number": "{field} must be a number",
+    "integer": "{field} must be an integer",
+    "boolean": "{field} must be a boolean",
+    "date": "{field} must be a valid date",
+    "email": "{field} must be a valid email address",
+    "url": "{field} must be a valid URL",
+    "uuid": "{field} must be a valid UUID",
+    "objectId": "{field} must be a valid ID",
+    "enum": "{field} must be one of: {values}",
+    "minLength": "{field} must be at least {min, number} {min, plural, one{character} other{characters}} long",
+    "maxLength": "{field} must be at most {max, number} {max, plural, one{character} other{characters}} long",
+    "pattern": "{field} has an invalid format",
+    "min": "{field} must be ≥ {min}",
+    "max": "{field} must be ≤ {max}",
+    "gt": "{field} must be > {threshold}",
+    "gte": "{field} must be ≥ {threshold}",
+    "lt": "{field} must be < {threshold}",
+    "lte": "{field} must be ≤ {threshold}",
+    "positive": "{field} must be a positive number",
+    "nonnegative": "{field} must be a non-negative number",
+    "arrayMin": "{field} must contain at least {min, number} {min, plural, one{item} other{items}}",
+    "arrayMax": "{field} must contain at most {max, number} {max, plural, one{item} other{items}}",
+    "unique": "{field} must be unique",
+    "mismatch": "{field} does not match",
+    "disallowed": "{field} is not allowed"
+  },
+  "auth": {
+    "signedIn": "Signed in successfully",
+    "signedOut": "Signed out successfully",
+    "invalidCredentials": "Invalid email or password",
+    "tokenExpired": "Session expired, please sign in again",
+    "tokenInvalid": "Invalid token",
+    "forbidden": "Action requires additional permissions",
+    "mfaRequired": "Multi-factor authentication required",
+    "otpSent": "Verification code sent",
+    "otpInvalid": "Invalid or expired code"
+  },
+  "pagination": {
+    "page": "Page",
+    "pageSize": "Page size",
+    "total": "Total",
+    "totalPages": "Total pages",
+    "nextPage": "Next page",
+    "prevPage": "Previous page",
+    "range": "Showing {from, number}–{to, number} of {total, number} {total, plural, one{result} other{results}}",
+    "results": "{count, plural, =0{No results} one{# result} other{# results}}"
+  },
+  "search": {
+    "placeholder": "Search",
+    "noResults": "No results found",
+    "filtersApplied": "{count, plural, =0{No filters} one{# filter applied} other{# filters applied}}",
+    "sortedBy": "Sorted by {field} ({order})",
+    "order": {
+      "asc": "ascending",
+      "desc": "descending"
+    }
+  },
+  "files": {
+    "uploadSuccess": "File uploaded successfully",
+    "uploadFail": "File upload failed",
+    "invalidMime": "Invalid file type: {type}",
+    "maxSize": "File is too large (max {max})",
+    "notFound": "File not found",
+    "deleted": "File deleted"
+  },
+  "access": {
+    "roleRequired": "Role {role} required",
+    "permissionRequired": "Permission {permission} required",
+    "ownerOnly": "Only the owner can perform this action"
+  },
+  "rateLimit": {
+    "bucketExhausted": "Request limit reached. Try again in {retry, number} seconds"
+  },
+  "maintenance": {
+    "modeOn": "System is in maintenance mode",
+    "modeOff": "System is back online"
+  },
+  "health": {
+    "healthy": "Service is healthy",
+    "unhealthy": "Service is unhealthy",
+    "uptime": "Uptime: {seconds, number} seconds"
+  },
+  "meta": {
+    "requestId": "Request ID: {id}",
+    "timestamp": "Timestamp: {ts}"
+  }
+}

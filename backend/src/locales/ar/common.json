@@ -1,0 +1,168 @@
+{
+  "app": {
+    "name": "تطبيقك",
+    "versionLabel": "الإصدار {version}",
+    "environment": "بيئة التشغيل: {env}"
+  },
+  "entities": {
+    "category": "فئة",
+    "categories": "فئات",
+    "brand": "علامة تجارية",
+    "brands": "علامات تجارية",
+    "product": "منتج",
+    "products": "منتجات",
+    "user": "مستخدم",
+    "users": "مستخدمون",
+    "admin": "مدير",
+    "admins": "مديرون"
+  },
+  "actions": {
+    "create": "إنشاء",
+    "update": "تحديث",
+    "delete": "حذف",
+    "read": "عرض",
+    "list": "قائمة",
+    "enable": "تفعيل",
+    "disable": "تعطيل",
+    "archive": "أرشفة",
+    "restore": "استعادة",
+    "verify": "تحقق",
+    "resend": "إعادة إرسال",
+    "retry": "محاولة مرة أخرى",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "approve": "اعتماد",
+    "reject": "رفض",
+    "upload": "رفع",
+    "download": "تنزيل",
+    "signIn": "تسجيل الدخول",
+    "signOut": "تسجيل الخروج"
+  },
+  "status": {
+    "success": "نجاح",
+    "pending": "قيد الانتظار",
+    "failed": "فشل",
+    "processing": "جارٍ المعالجة",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "archived": "مؤرشف",
+    "deleted": "محذوف",
+    "enabled": "مفعل",
+    "disabled": "معطل",
+    "verified": "موثق",
+    "unverified": "غير موثق",
+    "online": "متصل",
+    "offline": "غير متصل"
+  },
+  "messages": {
+    "operationCompleted": "تمت العملية بنجاح",
+    "operationFailed": "فشلت العملية",
+    "created": "تم إنشاء {entity} بنجاح",
+    "updated": "تم تحديث {entity} بنجاح",
+    "deleted": "تم حذف {entity} بنجاح",
+    "restored": "تم استعادة {entity} بنجاح",
+    "enabled": "تم تفعيل {entity}",
+    "disabled": "تم تعطيل {entity}",
+    "noChanges": "لا توجد تغييرات",
+    "notFound": "{entity} غير موجود",
+    "alreadyExists": "{entity} موجود بالفعل",
+    "forbidden": "ليست لديك صلاحية لتنفيذ هذا الإجراء",
+    "unauthorized": "غير مصرح",
+    "badRequest": "طلب غير صالح",
+    "conflict": "حدث تعارض",
+    "validationError": "خطأ في التحقق",
+    "serverError": "خطأ داخلي في الخادم",
+    "serviceUnavailable": "الخدمة غير متاحة حاليًا، يرجى المحاولة لاحقًا",
+    "tooManyRequests": "طلبات كثيرة جدًا، حاول مجددًا خلال {retry, number} ثوانٍ",
+    "rateLimited": "تم تقييد الطلبات مؤقتًا"
+  },
+  "validation": {
+    "required": "حقل {field} مطلوب",
+    "string": "يجب أن يكون {field} نصًا",
+    "number": "يجب أن يكون {field} رقمًا",
+    "integer": "يجب أن يكون {field} عددًا صحيحًا",
+    "boolean": "يجب أن يكون {field} قيمة منطقية",
+    "date": "يجب أن يكون {field} تاريخًا صالحًا",
+    "email": "يجب أن يكون {field} بريدًا إلكترونيًا صالحًا",
+    "url": "يجب أن يكون {field} رابطًا صالحًا",
+    "uuid": "يجب أن يكون {field} UUID صالحًا",
+    "objectId": "يجب أن يكون {field} معرفًا صالحًا",
+    "enum": "يجب أن تكون قيمة {field} واحدة من: {values}",
+    "minLength": "يجب أن يكون {field} بطول لا يقل عن {min, number} {min, plural, one{حرف} two{حرفين} few{{min} أحرف} many{{min} حرفًا} other{{min} حرف}}",
+    "maxLength": "يجب ألا يزيد طول {field} عن {max, number} {max, plural, one{حرف} two{حرفين} few{{max} أحرف} many{{max} حرفًا} other{{max} حرف}}",
+    "pattern": "تنسيق {field} غير صالح",
+    "min": "يجب أن تكون قيمة {field} ≥ {min}",
+    "max": "يجب أن تكون قيمة {field} ≤ {max}",
+    "gt": "يجب أن تكون قيمة {field} > {threshold}",
+    "gte": "يجب أن تكون قيمة {field} ≥ {threshold}",
+    "lt": "يجب أن تكون قيمة {field} < {threshold}",
+    "lte": "يجب أن تكون قيمة {field} ≤ {threshold}",
+    "positive": "يجب أن تكون قيمة {field} رقمًا موجبًا",
+    "nonnegative": "يجب أن تكون قيمة {field} رقمًا غير سالب",
+    "arrayMin": "يجب أن يحتوي {field} على {min, number} {min, plural, =0{عناصر} one{عنصر واحد على الأقل} two{عنصرين على الأقل} few{{min} عناصر على الأقل} many{{min} عنصرًا على الأقل} other{{min} عنصرًا على الأقل}}",
+    "arrayMax": "يجب ألا يحتوي {field} على أكثر من {max, number} {max, plural, one{عنصر} two{عنصرين} few{{max} عناصر} many{{max} عنصرًا} other{{max} عنصر}}",
+    "unique": "يجب أن تكون قيمة {field} فريدة",
+    "mismatch": "{field} غير متطابق",
+    "disallowed": "{field} غير مسموح به"
+  },
+  "auth": {
+    "signedIn": "تم تسجيل الدخول بنجاح",
+    "signedOut": "تم تسجيل الخروج بنجاح",
+    "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    "tokenExpired": "انتهت الجلسة، يرجى تسجيل الدخول مرة أخرى",
+    "tokenInvalid": "رمز غير صالح",
+    "forbidden": "يتطلب الإجراء صلاحيات إضافية",
+    "mfaRequired": "المصادقة متعددة العوامل مطلوبة",
+    "otpSent": "تم إرسال رمز التحقق",
+    "otpInvalid": "رمز التحقق غير صالح أو منتهي"
+  },
+  "pagination": {
+    "page": "الصفحة",
+    "pageSize": "حجم الصفحة",
+    "total": "الإجمالي",
+    "totalPages": "إجمالي الصفحات",
+    "nextPage": "الصفحة التالية",
+    "prevPage": "الصفحة السابقة",
+    "range": "يتم عرض {from, number}–{to, number} من {total, number} {total, plural, one{نتيجة} two{نتيجتين} few{{total} نتائج} many{{total} نتيجةً} other{{total} نتيجة}}",
+    "results": "{count, plural, =0{لا توجد نتائج} one{# نتيجة} two{# نتيجتان} few{# نتائج} many{# نتيجةً} other{# نتيجة}}"
+  },
+  "search": {
+    "placeholder": "ابحث",
+    "noResults": "لا توجد نتائج",
+    "filtersApplied": "{count, plural, =0{لا مرشحات} one{تم تطبيق مرشح واحد} two{تم تطبيق مرشحين} few{تم تطبيق {count} مرشحات} many{تم تطبيق {count} مرشحًا} other{تم تطبيق {count} مرشح}}",
+    "sortedBy": "تم الترتيب حسب {field} ({order})",
+    "order": {
+      "asc": "تصاعديًا",
+      "desc": "تنازليًا"
+    }
+  },
+  "files": {
+    "uploadSuccess": "تم رفع الملف بنجاح",
+    "uploadFail": "فشل رفع الملف",
+    "invalidMime": "نوع ملف غير صالح: {type}",
+    "maxSize": "حجم الملف كبير جدًا (الحد الأقصى {max})",
+    "notFound": "الملف غير موجود",
+    "deleted": "تم حذف الملف"
+  },
+  "access": {
+    "roleRequired": "الدور المطلوب: {role}",
+    "permissionRequired": "الصلاحية المطلوبة: {permission}",
+    "ownerOnly": "هذا الإجراء متاح للمالك فقط"
+  },
+  "rateLimit": {
+    "bucketExhausted": "تم الوصول إلى حد الطلبات. حاول مجددًا خلال {retry, number} ثوانٍ"
+  },
+  "maintenance": {
+    "modeOn": "النظام في وضع الصيانة",
+    "modeOff": "النظام عاد للعمل"
+  },
+  "health": {
+    "healthy": "الخدمة تعمل بشكل سليم",
+    "unhealthy": "الخدمة تواجه مشكلة",
+    "uptime": "مدة التشغيل: {seconds, number} ثانية"
+  },
+  "meta": {
+    "requestId": "معرّف الطلب: {id}",
+    "timestamp": "التاريخ والوقت: {ts}"
+  }
+}
